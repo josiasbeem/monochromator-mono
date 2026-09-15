@@ -1,0 +1,31 @@
+name: build
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: codeberg-tiny
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Install Nix
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix \
+            | sh -s -- install linux --init none --no-confirm
+          echo "/nix/var/nix/profiles/default/bin" >> "$GITHUB_PATH"
+
+      - name: Build fonts
+        run: nix build --print-build-logs
+
+      - name: Collect fonts and license
+        run: |
+          mkdir -p dist
+          cp result/share/fonts/truetype/*.ttf OFL.txt dist/
+
+      - uses: actions/upload-artifact@v3
+        with:
+          name: monochromator-mono
+          path: dist/
