@@ -6,7 +6,7 @@ The font is a fork of [Recursive](https://github.com/arrowtype/recursive) with t
 
 - Four static cuts: Regular, Bold, Italic, Bold Italic.
 - The code ligatures are on by default.
-- The stylistic set `ss12` (slashed zero) is the default.
+- The stylistic set `ss12` (simplified `@`) is the default.
 
 ## Install on NixOS
 
