@@ -1,24 +1,62 @@
-# Monochromator Mono
+<h1 align="center">Monochromator Mono</h1>
 
-The code font for the [Monochromator](https://codeberg.org/beem/monochromator) theme.
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-1.000-%23e7e7e7?style=flat-square&labelColor=%23393941" alt="Version" />
+  <a href="https://codeberg.org/beem/monochromator-mono/raw/branch/master/OFL.txt"><img src="https://img.shields.io/badge/License-OFL--1.1-%23e7e7e7?style=flat-square&labelColor=%23393941&logo=opensourceinitiative&logoColor=%23e7e7e7" alt="License" /></a>
+</p>
+
+<p align="center">
+  The <b>code font</b> for the <a href="https://codeberg.org/beem/monochromator">Monochromator</a> theme
+</p>
+
+## Changes
 
 The font is a fork of [Recursive](https://github.com/arrowtype/recursive) with these changes:
 
-- Four static cuts: Regular, Bold, Italic, Bold Italic.
+- The build makes four static cuts from the variable font.
 - The code ligatures are on by default.
 - The stylistic set `ss12` (simplified `@`) is the default.
 
-## Install on NixOS
+| Cut         | Weight | Slant | Casual |
+|-------------|--------|-------|--------|
+| Regular     | 400    | 0     | 0      |
+| Bold        | 850    | 0     | 0      |
+| Italic      | 400    | -15   | 0.5    |
+| Bold Italic | 850    | -15   | 0.5    |
 
-Add the flake as an input and add the package to the font list:
+## Installation
+
+Get the fonts from the [build workflow](https://codeberg.org/beem/monochromator-mono/actions) artifact. Then install them with the font manager of your system.
+
+<details>
+<summary><img src="https://img.shields.io/badge/NixOS-5277C3?logo=nixos&logoColor=white&style=flat-square" alt="NixOS" /></summary>
+
+<br>
+
+1. Add the flake as an input:
 
 ```nix
-inputs.monochromator-mono.url = "git+https://codeberg.org/beem/monochromator-mono";
-
-fonts.packages = [inputs.monochromator-mono.packages.${pkgs.system}.default];
+monochromator-mono = {
+  url = "git+https://codeberg.org/beem/monochromator-mono";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
 ```
 
-The flake also has an overlay. The overlay adds `pkgs.monochromator-mono`.
+2. Add the overlay. The overlay adds `pkgs.monochromator-mono`:
+
+```nix
+nixpkgs.overlays = [monochromator-mono.overlays.default];
+```
+
+3. Add the package to the font list:
+
+```nix
+fonts.packages = with pkgs; [monochromator-mono];
+```
+
+The flake also has a `packages.default` output. Use it if your setup has no overlays.
+
+</details>
 
 ## Build
 
@@ -28,15 +66,14 @@ Run this command in the repository:
 nix build
 ```
 
-The fonts are in `result/share/fonts/truetype`. For a local development loop, use
-`nix develop --command python3 build.py`. The fonts are then in `dist/`.
+The fonts are in `result/share/fonts/truetype`.
 
-The Codeberg workflow builds the fonts on each push. Get the fonts from the workflow artifact.
+For a local development loop, run `nix develop --command python3 build.py`. The fonts are then in `dist/`.
 
 ## License
 
 Copyright © 2020 The Recursive Project Authors<br>
 Copyright © 2026 Josias Beem
 
-This project is licensed under the SIL Open Font License 1.1.<br>
+This project is licensed under the **SIL Open Font License 1.1**.<br>
 Read [OFL.txt](./OFL.txt).
