@@ -13,16 +13,19 @@
 
 The font is a fork of [Recursive](https://github.com/arrowtype/recursive) with these changes:
 
-- The build makes four static cuts from the variable font.
+- The bold cuts are heavier than the Recursive bold.
+- The italic cuts use the casual axis. The casual forms separate them from the upright text.
 - The code ligatures are on by default.
 - The stylistic set `ss12` (simplified `@`) is the default.
 
-| Cut         | Weight | Slant | Casual |
-|-------------|--------|-------|--------|
-| Regular     | 400    | 0     | 0      |
-| Bold        | 850    | 0     | 0      |
-| Italic      | 400    | -15   | 0.5    |
-| Bold Italic | 850    | -15   | 0.5    |
+The build makes four static cuts from the variable font:
+
+| Cut         | Weight | Slant | Casual | Cursive |
+|-------------|--------|-------|--------|---------|
+| Regular     | 400    | 0     | 0      | 0       |
+| Bold        | 850    | 0     | 0      | 0       |
+| Italic      | 400    | -15   | 0.5    | 1       |
+| Bold Italic | 850    | -15   | 0.5    | 1       |
 
 ## Installation
 
