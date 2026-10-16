@@ -17,6 +17,7 @@ The font is a fork of [Recursive](https://github.com/arrowtype/recursive) with t
 - The italic cuts use the casual axis. The casual forms separate them from the upright text.
 - The code ligatures are on by default.
 - The stylistic set `ss12` (simplified `@`) is the default.
+- The `<=` and `>=` ligatures get a flat bar on the baseline. Recursive draws the bar at an angle.
 
 The build makes four static cuts from the variable font:
 

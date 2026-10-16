@@ -2,6 +2,7 @@
 """Build Monochromator Mono from the Recursive variable font."""
 
 import hashlib
+import math
 import os
 from pathlib import Path
 
@@ -33,6 +34,10 @@ CUTS = [
         True,
     ),
 ]
+
+# Recursive slants the bar of these ligatures; U+2264 and U+2265 have a flat one.
+# Flat, the bar floats, so the build also sets the glyph on the baseline.
+SLANTED_BARS = ["less_equal.code", "greater_equal.code"]
 
 
 def build_id(source):
@@ -111,6 +116,52 @@ def bake_ss12(font):
     return baked
 
 
+def flattest(points, offset):
+    """The factor f that makes y - f * offset(x) as flat as possible over the points."""
+
+    def height(f):
+        levels = [y - f * offset(x) for x, y in points]
+        return max(levels) - min(levels)
+
+    # The height bends only where two points reach the same level, so f levels a pair.
+    pairs = [(a, b) for a in points for b in points if offset(a[0]) != offset(b[0])]
+    factors = {(b[1] - a[1]) / (offset(b[0]) - offset(a[0])) for a, b in pairs}
+    return min(factors, key=height)
+
+
+def flatten_bar(font, name):
+    """Lay the bar of one ligature flat on the baseline. Return the slant removed."""
+    glyph = font["glyf"][name]
+    assert glyph.numberOfContours == 2, name + " is not a bar under an arm"
+
+    # Work upright: in the italics a point that moves down must also move along the
+    # italic angle, or the bar slips out from under the arm.
+    lean = math.tan(math.radians(-font["post"].italicAngle))
+    upright = [(x - lean * y, y) for x, y in glyph.coordinates]
+
+    # The bar lies under the arm, so its highest point is the lower one.
+    split = glyph.endPtsOfContours[0] + 1
+    contours = [range(split), range(split, len(upright))]
+    bar = min(contours, key=lambda c: max(upright[i][1] for i in c))
+    points = [upright[i] for i in bar]
+    center = (min(x for x, _ in points) + max(x for x, _ in points)) / 2
+
+    # Shear around the center: x stays put, so the vertical cut ends stay vertical.
+    # Then take out the bend of the casual italics; the ends drop from the arm tips.
+    slant = flattest(points, lambda x: x - center)
+    sheared = [(x, y - slant * (x - center)) for x, y in points]
+    bend = flattest(sheared, lambda x: (x - center) ** 2)
+    for i, (x, y) in zip(bar, sheared):
+        upright[i] = (x, round(y - bend * (x - center) ** 2))
+
+    bottom = min(y for _, y in upright)
+    for i, (x, y) in enumerate(upright):
+        glyph.coordinates[i] = (x + lean * (y - bottom), y - bottom)
+    glyph.recalcBounds(font["glyf"])
+    font["hmtx"][name] = (font["hmtx"][name][0], glyph.xMin)
+    return slant
+
+
 def main(source):
     DIST.mkdir(exist_ok=True)
     build = build_id(source)
@@ -126,6 +177,9 @@ def main(source):
 
         assert enable_code_ligatures(font), "the font has no dlig feature"
         assert bake_ss12(font), "the font has no ss12 feature"
+
+        for name in SLANTED_BARS:
+            assert flatten_bar(font, name), name + " has no slant to remove"
 
         target = DIST / ("MonochromatorMono-" + style.replace(" ", "") + ".ttf")
         font.save(target)
