@@ -24,7 +24,7 @@ from fontTools.ttLib.tables._g_l_y_f import OVERLAP_COMPOUND, ROUND_XY_TO_GRID
 from fontTools.varLib import instancer
 
 FAMILY = "Monochromator Mono"
-VERSION = "1.002"
+VERSION = "1.003"
 ORIGIN = "Fork of Recursive by The Recursive Project Authors (github.com/arrowtype/recursive)."
 # OFL section 2: every copy must carry the copyright notice. Keep in sync with OFL.txt.
 COPYRIGHT = (
