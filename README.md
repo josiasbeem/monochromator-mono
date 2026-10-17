@@ -13,14 +13,16 @@
 
 The font is a fork of [Recursive](https://github.com/arrowtype/recursive) with these changes:
 
-- The bold cuts are heavier than the Recursive bold.
-- The italic cuts use the casual axis. The casual forms separate them from the upright text.
-- The code ligatures are on by default.
-- The stylistic set `ss12` (simplified `@`) is the default.
-- The `<=` and `>=` ligatures get a flat bar on the baseline, the height of `<` and `>` and 15 % more width. Recursive draws the bar at an angle and the ligatures taller and narrower.
-- The round brackets `(` and `)` get a straight stem and flat ends. Recursive draws them as one long arc.
-- A new `:=` ligature puts the two dots of the colon at the height of the `=` bars, near the `=`. Recursive has no `:=` ligature.
-- The `x` in hexadecimal numbers such as `0xFF` and in sizes such as `1920x1080` becomes a multiplication sign `×` at the middle of the digits. Names such as `mat2x3` keep the letter.
+- Heavier bold cuts.
+- Italic cuts with the casual axis, so they stand out from upright text.
+- Code ligatures and the stylistic set `ss12` (simplified `@`) on by default.
+- `<=` and `>=` with a flat bar on the baseline, as tall as `<` and `>`.
+- Round brackets `(` and `)` with a straight stem and flat ends.
+- A new `:=` ligature with the colon dots at the height of the `=` bars.
+- `×` for the `x` in hex numbers like `0xFF` and sizes like `1920x1080`. Names like `mat2x3` keep the `x`.
+- Arrows `->`, `<-` and `-->` built from `-` and `>` or `<`, at the height of `-`.
+
+[CHANGELOG.md](CHANGELOG.md) lists the changes per version.
 
 The build makes four static cuts from the variable font:
 
@@ -67,15 +69,11 @@ The flake also has a `packages.default` output. Use it if your setup has no over
 
 ## Build
 
-Run this command in the repository:
-
 ```sh
 nix build
 ```
 
-The fonts are in `result/share/fonts/truetype`.
-
-For a local development loop, run `nix develop --command python3 build.py`. The fonts are then in `dist/`.
+The fonts land in `result/share/fonts/truetype`. For development, `nix develop --command python3 build.py` writes them to `dist/`.
 
 ## License
 
