@@ -56,14 +56,13 @@ CUTS = [
 
 # Recursive slants the bar of these ligatures and lets the arm rise above < and >.
 # The build lays the bar flat on the baseline and lowers the arm: ligature to
-# (glyph that sets the height, glyph that sets the gap between bar and arm).
+# (glyph that sets the height and the place in the cells, glyph that sets the gap
+# between bar and arm). They keep Recursive's width, because widening makes the
+# lowered arm even flatter.
 SLANTED_BARS = {
     "less_equal.code": ("less", "lessequal"),
     "greater_equal.code": ("greater", "greaterequal"),
 }
-# Lowered, the ligatures look narrow in their two cells, so the build stretches them
-# around their middle. A wider ligature has a flatter arm, so the stretch stays small.
-SLANTED_BARS_STRETCH = 1.15
 
 # Recursive draws the round brackets as one long arc. The build draws them with
 # a straight stem, corners that turn inward, and flat ends.
@@ -207,8 +206,8 @@ def bar_and_arm(glyph, coordinates):
     return sorted(contours, key=lambda c: max(coordinates[i][1] for i in c))
 
 
-def flatten_bar(font, name, height_from, gap_from, stretch):
-    """Flatten the bar, lower the arm and widen a ligature. Return the slant removed."""
+def flatten_bar(font, name, height_from, gap_from):
+    """Flatten the bar, lower the arm and center a ligature. Return the slant removed."""
     glyph = font["glyf"][name]
     assert glyph.numberOfContours == 2, name + " is not a bar under an arm"
 
@@ -256,10 +255,14 @@ def flatten_bar(font, name, height_from, gap_from, stretch):
     for i in arm:
         upright[i] = (upright[i][0], upright[i][1] - lift)
 
-    # Stretch around the middle of the ink, so both gaps to the neighbors shrink alike.
+    # Center the ink as height_from sits in its cell. Recursive sets <= a little left
+    # of the middle and >= a little right.
     ink_xs = [x for x, _ in upright]
-    ink_middle = (min(ink_xs) + max(ink_xs)) / 2
-    upright = [(ink_middle + stretch * (x - ink_middle), y) for x, y in upright]
+    reference = [x - lean * y for x, y in font["glyf"][height_from].coordinates]
+    cell = font["hmtx"][height_from][0]
+    middle = font["hmtx"][name][0] / 2 + (min(reference) + max(reference)) / 2 - cell / 2
+    shift = middle - (min(ink_xs) + max(ink_xs)) / 2
+    upright = [(x + shift, y) for x, y in upright]
 
     bottom = min(y for _, y in upright)
     for i, (x, y) in enumerate(upright):
@@ -713,7 +716,7 @@ def main(source):
         assert bake_ss12(font), "the font has no ss12 feature"
 
         for name, (height_from, gap_from) in SLANTED_BARS.items():
-            slant = flatten_bar(font, name, height_from, gap_from, SLANTED_BARS_STRETCH)
+            slant = flatten_bar(font, name, height_from, gap_from)
             assert slant, name + " has no slant to remove"
 
         for opening, closing in PARENS:
