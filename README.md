@@ -20,6 +20,7 @@ The font is a fork of [Recursive](https://github.com/arrowtype/recursive) with t
 - The `<=` and `>=` ligatures get a flat bar on the baseline, the height of `<` and `>` and 15 % more width. Recursive draws the bar at an angle and the ligatures taller and narrower.
 - The round brackets `(` and `)` get a straight stem and flat ends. Recursive draws them as one long arc.
 - A new `:=` ligature puts the two dots of the colon at the height of the `=` bars, near the `=`. Recursive has no `:=` ligature.
+- The `x` in hexadecimal numbers such as `0xFF` and in sizes such as `1920x1080` becomes a multiplication sign `×` at the middle of the digits. Names such as `mat2x3` keep the letter.
 
 The build makes four static cuts from the variable font:
 

@@ -4,9 +4,15 @@
 import hashlib
 import math
 import os
+import string
 from pathlib import Path
 
-from fontTools.otlLib.builder import buildLigatureSubstSubtable, buildLookup
+from fontTools.otlLib.builder import (
+    buildCoverage,
+    buildLigatureSubstSubtable,
+    buildLookup,
+    buildSingleSubstSubtable,
+)
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.pointInsidePen import PointInsidePen
@@ -14,6 +20,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables
+from fontTools.ttLib.tables._g_l_y_f import OVERLAP_COMPOUND, ROUND_XY_TO_GRID
 from fontTools.varLib import instancer
 
 FAMILY = "Monochromator Mono"
@@ -70,6 +77,13 @@ PAREN_INNER_CORNER = 0.19
 # edge of another ligature, so ::= and =:= and ==:= stay as they are.
 COLON_EQUAL = "colon_equal.code"
 COLON_EQUAL_NOT_NEXT_TO = ["colon", "equal"]
+
+# Recursive shows the x in 0xFF and 1920x1080 as a letter. The build swaps it for the
+# multiplication sign, raised to the middle of the digits: after a 0 and before a hex
+# digit, or between two digits. A run of up to X_MULTIPLY_LOOKBACK digits after a
+# letter or _ is part of a name, as in mat2x3 or uint8x16_t, so its x stays a letter.
+X_MULTIPLY = "x.multiply"
+X_MULTIPLY_LOOKBACK = 4
 
 
 def build_id(source):
@@ -348,7 +362,7 @@ def ligatures(font):
             for subtable in lookup.SubTable:
                 for first, entries in subtable.ligatures.items():
                     for entry in entries:
-                        yield [first] + entry.Component, entry.LigGlyph
+                        yield [first, *entry.Component], entry.LigGlyph
 
 
 def add_ligature(font, glyphs, ligature, not_next_to):
@@ -410,6 +424,93 @@ def add_caret(font, ligature, x):
     caret_list.LigGlyph.append(carets)
 
 
+def glyphs_of(font, characters):
+    """The glyphs of the characters and every glyph that the GSUB swaps them for one by
+    one, as the italics swap x for x.italic. The walk stops at the glyph of another
+    character, as frac swaps 2 for ², so ² is no digit here."""
+    cmap = font.getBestCmap()
+    own = {cmap[ord(character)] for character in characters}
+    others = set(cmap.values()) - own
+    mappings = []
+    for lookup in font["GSUB"].table.LookupList.Lookup:
+        for subtable in lookup.SubTable:
+            if lookup.LookupType == 1:
+                mappings.append(subtable.mapping)
+            elif lookup.LookupType == 2:
+                # ss04 swaps i for i.simple with a multiple substitution of one glyph.
+                swaps = subtable.mapping.items()
+                mappings.append({g: seq[0] for g, seq in swaps if len(seq) == 1})
+    glyphs = set(own)
+    grown = True
+    while grown:
+        more = {mapping[g] for mapping in mappings for g in glyphs if g in mapping}
+        more -= others
+        grown = not more <= glyphs
+        glyphs |= more
+    return glyphs
+
+
+def draw_x_multiply(font, name):
+    """Draw the multiplication sign raised to the middle of the digits."""
+    glyf = font["glyf"]
+    lean = math.tan(math.radians(-font["post"].italicAngle))
+    digit, sign = glyf["zero"], glyf["multiply"]
+    digit.recalcBounds(glyf)
+    sign.recalcBounds(glyf)
+    rise = round((digit.yMin + digit.yMax - sign.yMin - sign.yMax) / 2)
+
+    pen = TTGlyphPen(font.getGlyphSet())
+    # A sign that moves up must also move along the italic angle.
+    pen.addComponent("multiply", (1, 0, 0, 1, lean * rise, rise))
+    # The two strokes of the sign overlap. Some renderers on Apple systems fill such
+    # an outline right only with OVERLAP_COMPOUND, as the instancer sets it elsewhere.
+    glyph = pen.glyph(componentFlags=ROUND_XY_TO_GRID | OVERLAP_COMPOUND)
+    glyph.recalcBounds(glyf)
+
+    font.setGlyphOrder(font.getGlyphOrder() + [name])
+    glyf[name] = glyph
+    font["hmtx"][name] = (font["hmtx"]["multiply"][0], glyph.xMin)
+
+
+def add_x_multiply(font, glyph, lookback):
+    """Swap x for the glyph in calt after 0 and before a hex digit, or between two
+    digits, but not when 1 to lookback digits before the x follow a letter or _."""
+    gsub = font["GSUB"].table
+    lookups = gsub.LookupList.Lookup
+    ids = font.getReverseGlyphMap()
+    xs = glyphs_of(font, "x")
+    zeros = glyphs_of(font, "0")
+    digits = glyphs_of(font, string.digits)
+    hex_digits = glyphs_of(font, string.hexdigits)
+    letters = glyphs_of(font, string.ascii_letters + "_")
+    # A ligature that forms before this lookup hides its glyphs from the guards. One
+    # of name characters only, as __ is, belongs to the name; the escape \n does not.
+    letters |= {lig for parts, lig in ligatures(font) if set(parts) <= letters}
+
+    lookups.append(buildLookup([buildSingleSubstSubtable({x: glyph for x in xs})]))
+    call = otTables.SubstLookupRecord()
+    call.SequenceIndex = 0
+    call.LookupListIndex = len(lookups) - 1
+
+    # One subtable per rule, and the first one that matches wins. A guard calls no
+    # lookup. OpenType lists the glyphs before from the nearest one outward.
+    def rule(before, after, calls):
+        chain = otTables.ChainContextSubst()
+        chain.Format = 3
+        chain.BacktrackCoverage = [buildCoverage(g, ids) for g in reversed(before)]
+        chain.InputCoverage = [buildCoverage(xs, ids)]
+        chain.LookAheadCoverage = [buildCoverage(g, ids) for g in after]
+        chain.SubstLookupRecord = calls
+        return chain
+
+    guards = [rule([letters] + [digits] * n, [], []) for n in range(1, lookback + 1)]
+    swaps = [rule([zeros], [hex_digits], [call]), rule([digits], [digits], [call])]
+    lookups.append(buildLookup(guards + swaps))
+    for feature in gsub.FeatureList.FeatureRecord:
+        if feature.FeatureTag == "calt":
+            feature.Feature.LookupListIndex.append(len(lookups) - 1)
+
+
 def main(source):
     DIST.mkdir(exist_ok=True)
     build = build_id(source)
@@ -436,7 +537,9 @@ def main(source):
         draw_colon_equal(font, COLON_EQUAL)
         add_ligature(font, ["colon", "equal"], COLON_EQUAL, COLON_EQUAL_NOT_NEXT_TO)
         add_caret(font, COLON_EQUAL, font["hmtx"]["colon"][0])
-        # The average advance counts every glyph, so the new ligature changes it.
+        draw_x_multiply(font, X_MULTIPLY)
+        add_x_multiply(font, X_MULTIPLY, X_MULTIPLY_LOOKBACK)
+        # The average advance counts every glyph, so the new glyphs change it.
         font["OS/2"].recalcAvgCharWidth(font)
 
         target = DIST / ("MonochromatorMono-" + style.replace(" ", "") + ".ttf")
