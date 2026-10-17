@@ -22,7 +22,7 @@
     monochromator-mono = pkgs:
       pkgs.stdenvNoCC.mkDerivation {
         pname = "monochromator-mono";
-        version = "1.001";
+        version = "1.002";
         src = ./.;
 
         nativeBuildInputs = [(python pkgs)];

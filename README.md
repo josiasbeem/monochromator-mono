@@ -1,7 +1,7 @@
 <h1 align="center">Monochromator Mono</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.001-%23e7e7e7?style=flat-square&labelColor=%23393941" alt="Version" />
+  <img src="https://img.shields.io/badge/Version-1.002-%23e7e7e7?style=flat-square&labelColor=%23393941" alt="Version" />
   <a href="https://codeberg.org/beem/monochromator-mono/raw/branch/master/OFL.txt"><img src="https://img.shields.io/badge/License-OFL--1.1-%23e7e7e7?style=flat-square&labelColor=%23393941&logo=opensourceinitiative&logoColor=%23e7e7e7" alt="License" /></a>
 </p>
 

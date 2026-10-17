@@ -10,7 +10,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 FAMILY = "Monochromator Mono"
-VERSION = "1.001"
+VERSION = "1.002"
 ORIGIN = "Fork of Recursive by The Recursive Project Authors (github.com/arrowtype/recursive)."
 # OFL section 2: every copy must carry the copyright notice. Keep in sync with OFL.txt.
 COPYRIGHT = (
