@@ -35,9 +35,13 @@ CUTS = [
     ),
 ]
 
-# Recursive slants the bar of these ligatures; U+2264 and U+2265 have a flat one.
-# Flat, the bar floats, so the build also sets the glyph on the baseline.
-SLANTED_BARS = ["less_equal.code", "greater_equal.code"]
+# Recursive slants the bar of these ligatures and lets the arm rise above < and >.
+# The build lays the bar flat on the baseline and lowers the arm: ligature to
+# (glyph that sets the height, glyph that sets the gap between bar and arm).
+SLANTED_BARS = {
+    "less_equal.code": ("less", "lessequal"),
+    "greater_equal.code": ("greater", "greaterequal"),
+}
 
 
 def build_id(source):
@@ -129,8 +133,15 @@ def flattest(points, offset):
     return min(factors, key=height)
 
 
-def flatten_bar(font, name):
-    """Lay the bar of one ligature flat on the baseline. Return the slant removed."""
+def bar_and_arm(glyph, coordinates):
+    """The bar and the arm of a <= or >= glyph. The bar lies lower."""
+    split = glyph.endPtsOfContours[0] + 1
+    contours = [range(split), range(split, len(coordinates))]
+    return sorted(contours, key=lambda c: max(coordinates[i][1] for i in c))
+
+
+def flatten_bar(font, name, height_from, gap_from):
+    """Flatten the bar and lower the arm of one ligature. Return the slant removed."""
     glyph = font["glyf"][name]
     assert glyph.numberOfContours == 2, name + " is not a bar under an arm"
 
@@ -138,11 +149,7 @@ def flatten_bar(font, name):
     # italic angle, or the bar slips out from under the arm.
     lean = math.tan(math.radians(-font["post"].italicAngle))
     upright = [(x - lean * y, y) for x, y in glyph.coordinates]
-
-    # The bar lies under the arm, so its highest point is the lower one.
-    split = glyph.endPtsOfContours[0] + 1
-    contours = [range(split), range(split, len(upright))]
-    bar = min(contours, key=lambda c: max(upright[i][1] for i in c))
+    bar, arm = bar_and_arm(glyph, upright)
     points = [upright[i] for i in bar]
     center = (min(x for x, _ in points) + max(x for x, _ in points)) / 2
 
@@ -153,6 +160,34 @@ def flatten_bar(font, name):
     bend = flattest(sheared, lambda x: (x - center) ** 2)
     for i, (x, y) in zip(bar, sheared):
         upright[i] = (x, round(y - bend * (x - center) ** 2))
+
+    # Fold both halves of the arm around its tip until the glyph is as tall as
+    # height_from, then move the arm down to the gap of gap_from. The highest point
+    # of the arm sits on its open end, so the tip is on the other side.
+    other = font["glyf"][gap_from]
+    other_bar, other_arm = bar_and_arm(other, other.coordinates)
+    other_ys = [y for _, y in other.coordinates]
+    gap = min(other_ys[i] for i in other_arm) - max(other_ys[i] for i in other_bar)
+    font["glyf"][height_from].recalcBounds(font["glyf"])
+    bar_ys = [upright[i][1] for i in bar]
+    arm_ys = [upright[i][1] for i in arm]
+    target = font["glyf"][height_from].yMax - (max(bar_ys) - min(bar_ys)) - gap
+    xs = [upright[i][0] for i in arm]
+    highest = max(arm, key=lambda i: upright[i][1])
+    tip = min(xs) if upright[highest][0] > (min(xs) + max(xs)) / 2 else max(xs)
+    span = max(abs(x - tip) for x in xs)
+    fold = (max(arm_ys) - min(arm_ys) - target) / 2 / span
+    assert fold > 0, name + " is not taller than " + height_from
+    middle = (min(arm_ys) + max(arm_ys)) / 2
+    # Points near the middle move less, over the width of the largest drop. So the
+    # overlapping strokes at the inner tip keep their order and never cross.
+    for i in arm:
+        x, y = upright[i]
+        side = max(-1, min(1, (y - middle) / (fold * span)))
+        upright[i] = (x, y - side * fold * abs(x - tip))
+    lift = min(upright[i][1] for i in arm) - max(bar_ys) - gap
+    for i in arm:
+        upright[i] = (upright[i][0], upright[i][1] - lift)
 
     bottom = min(y for _, y in upright)
     for i, (x, y) in enumerate(upright):
@@ -178,8 +213,9 @@ def main(source):
         assert enable_code_ligatures(font), "the font has no dlig feature"
         assert bake_ss12(font), "the font has no ss12 feature"
 
-        for name in SLANTED_BARS:
-            assert flatten_bar(font, name), name + " has no slant to remove"
+        for name, (height_from, gap_from) in SLANTED_BARS.items():
+            slant = flatten_bar(font, name, height_from, gap_from)
+            assert slant, name + " has no slant to remove"
 
         target = DIST / ("MonochromatorMono-" + style.replace(" ", "") + ".ttf")
         font.save(target)
