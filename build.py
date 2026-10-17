@@ -49,6 +49,9 @@ SLANTED_BARS = {
     "less_equal.code": ("less", "lessequal"),
     "greater_equal.code": ("greater", "greaterequal"),
 }
+# Lowered, the ligatures look narrow in their two cells, so the build stretches them
+# around their middle. A wider ligature has a flatter arm, so the stretch stays small.
+SLANTED_BARS_STRETCH = 1.15
 
 # Recursive draws the round brackets as one long arc. The build draws them with
 # a straight stem, corners that turn inward, and flat ends.
@@ -165,8 +168,8 @@ def bar_and_arm(glyph, coordinates):
     return sorted(contours, key=lambda c: max(coordinates[i][1] for i in c))
 
 
-def flatten_bar(font, name, height_from, gap_from):
-    """Flatten the bar and lower the arm of one ligature. Return the slant removed."""
+def flatten_bar(font, name, height_from, gap_from, stretch):
+    """Flatten the bar, lower the arm and widen a ligature. Return the slant removed."""
     glyph = font["glyf"][name]
     assert glyph.numberOfContours == 2, name + " is not a bar under an arm"
 
@@ -213,6 +216,11 @@ def flatten_bar(font, name, height_from, gap_from):
     lift = min(upright[i][1] for i in arm) - max(bar_ys) - gap
     for i in arm:
         upright[i] = (upright[i][0], upright[i][1] - lift)
+
+    # Stretch around the middle of the ink, so both gaps to the neighbors shrink alike.
+    ink_xs = [x for x, _ in upright]
+    ink_middle = (min(ink_xs) + max(ink_xs)) / 2
+    upright = [(ink_middle + stretch * (x - ink_middle), y) for x, y in upright]
 
     bottom = min(y for _, y in upright)
     for i, (x, y) in enumerate(upright):
@@ -419,7 +427,7 @@ def main(source):
         assert bake_ss12(font), "the font has no ss12 feature"
 
         for name, (height_from, gap_from) in SLANTED_BARS.items():
-            slant = flatten_bar(font, name, height_from, gap_from)
+            slant = flatten_bar(font, name, height_from, gap_from, SLANTED_BARS_STRETCH)
             assert slant, name + " has no slant to remove"
 
         for opening, closing in PARENS:

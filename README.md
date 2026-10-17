@@ -17,7 +17,7 @@ The font is a fork of [Recursive](https://github.com/arrowtype/recursive) with t
 - The italic cuts use the casual axis. The casual forms separate them from the upright text.
 - The code ligatures are on by default.
 - The stylistic set `ss12` (simplified `@`) is the default.
-- The `<=` and `>=` ligatures get a flat bar on the baseline and the height of `<` and `>`. Recursive draws the bar at an angle and the ligatures taller.
+- The `<=` and `>=` ligatures get a flat bar on the baseline, the height of `<` and `>` and 15 % more width. Recursive draws the bar at an angle and the ligatures taller and narrower.
 - The round brackets `(` and `)` get a straight stem and flat ends. Recursive draws them as one long arc.
 - A new `:=` ligature puts the two dots of the colon at the height of the `=` bars, near the `=`. Recursive has no `:=` ligature.
 
