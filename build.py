@@ -6,12 +6,14 @@ import math
 import os
 from pathlib import Path
 
+from fontTools.otlLib.builder import buildLigatureSubstSubtable, buildLookup
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.pointInsidePen import PointInsidePen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables import otTables
 from fontTools.varLib import instancer
 
 FAMILY = "Monochromator Mono"
@@ -58,6 +60,13 @@ PARENS = [("parenleft", "parenright"), ("parenleft.case", "parenright.case")]
 PAREN_GROW = 0.04
 PAREN_WIDEN = 40
 PAREN_INNER_CORNER = 0.19
+
+# Recursive has no := ligature. The build draws one: a dot of the period on each bar
+# of the =, one bar thickness before it. The pair sits in the middle of its two cells
+# like the other ligatures. It does not form next to another : or =, alone or at the
+# edge of another ligature, so ::= and =:= and ==:= stay as they are.
+COLON_EQUAL = "colon_equal.code"
+COLON_EQUAL_NOT_NEXT_TO = ["colon", "equal"]
 
 
 def build_id(source):
@@ -283,6 +292,116 @@ def rebuild_parens(font, opening, closing):
         font["hmtx"][name] = (advance, glyph.xMin)
 
 
+def draw_colon_equal(font, name):
+    """Draw := as one glyph over two cells: a period on each bar of the =, then the =."""
+    glyf = font["glyf"]
+    equal, period = glyf["equal"], glyf["period"]
+    assert equal.numberOfContours == 2, "= is not two bars"
+    lean = math.tan(math.radians(-font["post"].italicAngle))
+    cell = font["hmtx"]["equal"][0]
+    advance = 2 * cell
+
+    split = equal.endPtsOfContours[0] + 1
+    ys = [y for _, y in equal.coordinates]
+    bars = [ys[:split], ys[split:]]
+    gap = max(bars[0]) - min(bars[0])
+
+    def upright_xs(glyph):
+        return [x - lean * y for x, y in glyph.coordinates]
+
+    # Upright, the pair takes the middle of its two cells plus the shift that the =
+    # has in its own cell. In the italics this shift puts := where Recursive puts
+    # its other ligatures, such as == and ::.
+    dot_xs, equal_xs = upright_xs(period), upright_xs(equal)
+    dot_width = max(dot_xs) - min(dot_xs)
+    width = dot_width + gap + max(equal_xs) - min(equal_xs)
+    shift = (min(equal_xs) + max(equal_xs)) / 2 - cell / 2
+    left = (advance - width) / 2 + shift
+
+    pen = TTGlyphPen(font.getGlyphSet())
+    dot_ys = [y for _, y in period.coordinates]
+    for bar in bars:
+        rise = round((min(bar) + max(bar) - min(dot_ys) - max(dot_ys)) / 2)
+        # A dot that moves up must also move along the italic angle.
+        pen.addComponent("period", (1, 0, 0, 1, left - min(dot_xs) + lean * rise, rise))
+    pen.addComponent("equal", (1, 0, 0, 1, left + dot_width + gap - min(equal_xs), 0))
+    glyph = pen.glyph()
+    glyph.recalcBounds(glyf)
+
+    font.setGlyphOrder(font.getGlyphOrder() + [name])
+    glyf[name] = glyph
+    font["hmtx"][name] = (advance, glyph.xMin)
+
+
+def ligatures(font):
+    """Every ligature in the GSUB as (the glyphs it joins, the ligature glyph)."""
+    for lookup in font["GSUB"].table.LookupList.Lookup:
+        if lookup.LookupType == 4:
+            for subtable in lookup.SubTable:
+                for first, entries in subtable.ligatures.items():
+                    for entry in entries:
+                        yield [first] + entry.Component, entry.LigGlyph
+
+
+def add_ligature(font, glyphs, ligature, not_next_to):
+    """Form the ligature in calt as Recursive forms its code ligatures: a contextual
+    lookup checks guards, then calls a ligature lookup. The guards stop it next to a
+    glyph of not_next_to, alone or at the edge of another ligature."""
+    gsub = font["GSUB"].table
+    lookups = gsub.LookupList.Lookup
+
+    # The other ligatures form first and hide their glyphs, as == does in ==:=. So
+    # a ligature that ends or starts with such a glyph is a guard too.
+    joined = list(ligatures(font))
+    before = not_next_to + [lig for parts, lig in joined if parts[-1] in not_next_to]
+    after = not_next_to + [lig for parts, lig in joined if parts[0] in not_next_to]
+
+    lookups.append(buildLookup([buildLigatureSubstSubtable({tuple(glyphs): ligature})]))
+    call = otTables.SubstLookupRecord()
+    call.SequenceIndex = 0
+    call.LookupListIndex = len(lookups) - 1
+
+    # The first rule that matches wins. A guard is a rule that calls no lookup.
+    def rule(back, ahead, calls):
+        chain = otTables.ChainSubRule()
+        chain.Backtrack, chain.Input, chain.LookAhead = back, glyphs[1:], ahead
+        chain.SubstLookupRecord = calls
+        return chain
+
+    rules = otTables.ChainSubRuleSet()
+    rules.ChainSubRule = (
+        [rule([glyph], [], []) for glyph in before]
+        + [rule([], [glyph], []) for glyph in after]
+        + [rule([], [], [call])]
+    )
+    context = otTables.ChainContextSubst()
+    context.Format = 1
+    context.Coverage = otTables.Coverage()
+    context.Coverage.glyphs = glyphs[:1]
+    context.ChainSubRuleSet = [rules]
+    lookups.append(buildLookup([context]))
+
+    # Lookups run in the order of the lookup list. The new one runs last, so the
+    # ligatures of Recursive keep their glyphs, as => in :=> and ?: in ?:= do.
+    for feature in gsub.FeatureList.FeatureRecord:
+        if feature.FeatureTag == "calt":
+            feature.Feature.LookupListIndex.append(len(lookups) - 1)
+
+
+def add_caret(font, ligature, x):
+    """Let the text cursor stop at x in the ligature, as in Recursive's ligatures."""
+    caret = otTables.CaretValue()
+    caret.Format = 1
+    caret.Coordinate = x
+    carets = otTables.LigGlyph()
+    carets.CaretValue = [caret]
+    # Coverage and LigGlyph are parallel lists in the order of the glyph IDs. A new
+    # glyph has the highest ID, so it goes last in both.
+    caret_list = font["GDEF"].table.LigCaretList
+    caret_list.Coverage.glyphs.append(ligature)
+    caret_list.LigGlyph.append(carets)
+
+
 def main(source):
     DIST.mkdir(exist_ok=True)
     build = build_id(source)
@@ -305,6 +424,12 @@ def main(source):
 
         for opening, closing in PARENS:
             rebuild_parens(font, opening, closing)
+
+        draw_colon_equal(font, COLON_EQUAL)
+        add_ligature(font, ["colon", "equal"], COLON_EQUAL, COLON_EQUAL_NOT_NEXT_TO)
+        add_caret(font, COLON_EQUAL, font["hmtx"]["colon"][0])
+        # The average advance counts every glyph, so the new ligature changes it.
+        font["OS/2"].recalcAvgCharWidth(font)
 
         target = DIST / ("MonochromatorMono-" + style.replace(" ", "") + ".ttf")
         font.save(target)
