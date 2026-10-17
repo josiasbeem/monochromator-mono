@@ -18,6 +18,7 @@ The font is a fork of [Recursive](https://github.com/arrowtype/recursive) with t
 - The code ligatures are on by default.
 - The stylistic set `ss12` (simplified `@`) is the default.
 - The `<=` and `>=` ligatures get a flat bar on the baseline and the height of `<` and `>`. Recursive draws the bar at an angle and the ligatures taller.
+- The round brackets `(` and `)` get a straight stem and flat ends. Recursive draws them as one long arc.
 
 The build makes four static cuts from the variable font:
 

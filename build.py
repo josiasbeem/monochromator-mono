@@ -6,6 +6,11 @@ import math
 import os
 from pathlib import Path
 
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.pointInsidePen import PointInsidePen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
@@ -42,6 +47,17 @@ SLANTED_BARS = {
     "less_equal.code": ("less", "lessequal"),
     "greater_equal.code": ("greater", "greaterequal"),
 }
+
+# Recursive draws the round brackets as one long arc. The build draws them with
+# a straight stem, corners that turn inward, and flat ends.
+# Pairs of (opening, closing) glyphs. Round shapes look smaller than [ and { of the
+# same size, so the brackets grow by a share of their height at each end and reach
+# some units further inward. The inner corner takes the same share of the height in
+# every weight, so bold brackets stay round inside and do not look like [.
+PARENS = [("parenleft", "parenright"), ("parenleft.case", "parenright.case")]
+PAREN_GROW = 0.04
+PAREN_WIDEN = 40
+PAREN_INNER_CORNER = 0.19
 
 
 def build_id(source):
@@ -197,6 +213,76 @@ def flatten_bar(font, name, height_from, gap_from):
     return slant
 
 
+def draw_paren(pen, stem, reach, bottom, top, stroke, corner):
+    """An opening round bracket: stem at x stem, quarter-ellipse corners to reach."""
+    k = 0.5523  # handle length of a cubic quarter ellipse
+    rx, ry = reach - stem, corner
+    rxi, ryi = rx - stroke, ry - stroke
+    pen.moveTo((reach, top))
+    pen.curveTo((reach - k * rx, top), (stem, top - ry + k * ry), (stem, top - ry))
+    pen.lineTo((stem, bottom + ry))
+    pen.curveTo((stem, bottom + ry - k * ry), (reach - k * rx, bottom), (reach, bottom))
+    pen.lineTo((reach, bottom + stroke))
+    pen.curveTo(
+        (reach - k * rxi, bottom + stroke),
+        (stem + stroke, bottom + ry - k * ryi),
+        (stem + stroke, bottom + ry),
+    )
+    pen.lineTo((stem + stroke, top - ry))
+    pen.curveTo(
+        (stem + stroke, top - ry + k * ryi),
+        (reach - k * rxi, top - stroke),
+        (reach, top - stroke),
+    )
+    pen.closePath()
+
+
+def rebuild_parens(font, opening, closing):
+    """Draw a pair of round brackets new, with the place, height, stroke and reach of
+    Recursive's opening bracket. The italics get the same shape along their slant."""
+    glyf = font["glyf"]
+    glyphs = font.getGlyphSet()
+    lean = math.tan(math.radians(-font["post"].italicAngle))
+    bounds = BoundsPen(glyphs)
+    glyphs[opening].draw(bounds)
+    left, bottom, right, top = bounds.bounds
+    middle = (bottom + top) / 2
+
+    def inside(x):
+        pen = PointInsidePen(glyphs, (x, middle))
+        glyphs[opening].draw(pen)
+        return pen.getResult()
+
+    # A scan across the middle finds where the stem starts and how thick it is.
+    stem = [x for x in range(int(left), int(right) + 1) if inside(x)]
+    stroke = stem[-1] + 1 - stem[0]
+    start = stem[0] - lean * middle
+    reach = max(x - lean * y for x, y in glyf[opening].coordinates) + PAREN_WIDEN
+    grow = PAREN_GROW * (top - bottom)
+    bottom, top = bottom - grow, top + grow
+    advance = font["hmtx"][opening][0]
+
+    # The closing bracket mirrors the opening one around the axis of Recursive's own
+    # pair. Upright that is the middle of the cell; the italics sit further left.
+    def upright_middle(name):
+        xs = [x - lean * y for x, y in glyf[name].coordinates]
+        return (min(xs) + max(xs)) / 2
+
+    axis = (upright_middle(opening) + upright_middle(closing)) / 2
+    for name, mirror in ((opening, False), (closing, True)):
+        pen = TTGlyphPen(None)
+        flip, shift = (-1, 2 * axis) if mirror else (1, 0)
+        # draw_paren runs counterclockwise; the mirror for the closing one turns it.
+        outline = Cu2QuPen(pen, max_err=1.0, reverse_direction=not mirror)
+        slanted = TransformPen(outline, (flip, 0, lean, 1, shift, 0))
+        corner = stroke + PAREN_INNER_CORNER * (top - bottom)
+        draw_paren(slanted, start, reach, bottom, top, stroke, corner)
+        glyph = pen.glyph()
+        glyph.recalcBounds(glyf)
+        glyf[name] = glyph
+        font["hmtx"][name] = (advance, glyph.xMin)
+
+
 def main(source):
     DIST.mkdir(exist_ok=True)
     build = build_id(source)
@@ -216,6 +302,9 @@ def main(source):
         for name, (height_from, gap_from) in SLANTED_BARS.items():
             slant = flatten_bar(font, name, height_from, gap_from)
             assert slant, name + " has no slant to remove"
+
+        for opening, closing in PARENS:
+            rebuild_parens(font, opening, closing)
 
         target = DIST / ("MonochromatorMono-" + style.replace(" ", "") + ".ttf")
         font.save(target)
