@@ -16,11 +16,16 @@ from fontTools.otlLib.builder import (
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.pointInsidePen import PointInsidePen
+from fontTools.pens.recordingPen import RecordingPen, replayRecording
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables
-from fontTools.ttLib.tables._g_l_y_f import OVERLAP_COMPOUND, ROUND_XY_TO_GRID
+from fontTools.ttLib.tables._g_l_y_f import (
+    OVERLAP_COMPOUND,
+    ROUND_XY_TO_GRID,
+    flagOverlapSimple,
+)
 from fontTools.varLib import instancer
 
 FAMILY = "Monochromator Mono"
@@ -70,6 +75,26 @@ PARENS = [("parenleft", "parenright"), ("parenleft.case", "parenright.case")]
 PAREN_GROW = 0.04
 PAREN_WIDEN = 40
 PAREN_INNER_CORNER = 0.19
+
+# Recursive draws -> and <- with a tapering bar in an open head, higher than - and >.
+# The build draws them from - and > or <, each in the cell of its character, and runs
+# the bar of - into the tip of the head. Ligature to its characters, one per cell.
+ARROWS = {
+    "hyphen_greater.code": "->",
+    "hyphen_hyphen_greater.code": "-->",
+    "less_hyphen.code": "<-",
+}
+# These ligatures already have a straight bar, so the build only lowers them to the
+# height of -.
+LOWERED_ARROWS = [
+    "greater_hyphen.code",  # >-
+    "hyphen_less.code",  # -<
+    "greater_greater_hyphen.code",  # >>-
+    "hyphen_less_less.code",  # -<<
+]
+# <!-- starts with the arrow <- and pairs with -->. The build draws its arrow as <-
+# and lowers its line to the height of -. The ! keeps its place.
+COMMENT_OPEN = "less_exclam_hyphen_hyphen.code"
 
 # Recursive has no := ligature. The build draws one: a dot of the period on each bar
 # of the =, one bar thickness before it. The pair sits in the middle of its two cells
@@ -314,6 +339,166 @@ def rebuild_parens(font, opening, closing):
         font["hmtx"][name] = (advance, glyph.xMin)
 
 
+def covers(glyphs, name, x, y, lean):
+    """Whether the glyph covers the upright point (x, y)."""
+    pen = PointInsidePen(glyphs, (x + lean * y, y))
+    glyphs[name].draw(pen)
+    return pen.getResult()
+
+
+def tip_middle(font, name, y, from_right):
+    """The upright x halfway between the point of a > or < glyph and its inner corner,
+    at height y. There the glyph is solid around y, so a bar can end in it."""
+    glyphs = font.getGlyphSet()
+    lean = math.tan(math.radians(-font["post"].italicAngle))
+    xs = [round(x - lean * py) for x, py in font["glyf"][name].coordinates]
+    scan = range(max(xs), min(xs) - 1, -1) if from_right else range(min(xs), max(xs) + 1)
+    # Walk in from the point and keep the first solid run: the tip up to the corner.
+    run = []
+    for x in scan:
+        if covers(glyphs, name, x, y, lean):
+            run.append(x)
+        elif run:
+            break
+    assert run, name + " has no point at height " + str(y)
+    return (run[0] + run[-1]) / 2
+
+
+def draw_bar(pen, font, left, right):
+    """Draw the glyph - from upright x left to x right. Its ends keep their shape."""
+    lean = math.tan(math.radians(-font["post"].italicAngle))
+    xs = [x - lean * y for x, y in font["glyf"]["hyphen"].coordinates]
+    middle = (min(xs) + max(xs)) / 2
+
+    def stretch(point):
+        x, y = point
+        shift = left - min(xs) if x - lean * y < middle else right - max(xs)
+        return (x + shift, y)
+
+    recording = RecordingPen()
+    font.getGlyphSet()["hyphen"].draw(recording)
+    replayRecording([(op, [stretch(p) for p in points]) for op, points in recording.value], pen)
+
+
+def draw_arrow(pen, font, head, place, tail):
+    """Draw the glyph head, > or <, moved right by place, and the bar of - from the
+    upright x tail into the tip of the head. The head hides the end of the bar."""
+    glyphs = font.getGlyphSet()
+    lean = math.tan(math.radians(-font["post"].italicAngle))
+    ys = [y for _, y in font["glyf"]["hyphen"].coordinates]
+    middle = (min(ys) + max(ys)) / 2
+    tip = place + tip_middle(font, head, middle, from_right=head == "greater")
+    for y in (min(ys), max(ys)):
+        assert covers(glyphs, head, tip - place, y, lean), head + " shows the end of the bar"
+
+    glyphs[head].draw(TransformPen(pen, (1, 0, 0, 1, place, 0)))
+    left, right = sorted((tail, tip))
+    draw_bar(pen, font, left, right)
+
+
+def draw_arrow_ligature(font, name, characters):
+    """Draw an arrow ligature such as "->" from - and > or <, each in the cell of its
+    character."""
+    glyf = font["glyf"]
+    lean = math.tan(math.radians(-font["post"].italicAngle))
+    cell = font["hmtx"]["hyphen"][0]
+    advance = font["hmtx"][name][0]
+    assert advance == len(characters) * cell, name + " is not " + characters
+    xs = [x - lean * y for x, y in glyf["hyphen"].coordinates]
+
+    pen = TTGlyphPen(None)
+    if characters.endswith(">"):
+        draw_arrow(pen, font, "greater", advance - cell, min(xs))
+    else:
+        assert characters.startswith("<"), characters + " has no head"
+        draw_arrow(pen, font, "less", 0, advance - cell + max(xs))
+    glyph = pen.glyph()
+    # Bar and head overlap. Some Apple renderers fill overlaps right only with this
+    # flag; the instancer sets it on Recursive's glyphs too.
+    glyph.flags[0] |= flagOverlapSimple
+    glyph.recalcBounds(glyf)
+    glyf[name] = glyph
+    font["hmtx"][name] = (advance, glyph.xMin)
+
+
+def lower_arrow(font, name):
+    """Move a ligature down until its bar, the flattest contour, has the height of -."""
+    glyph = font["glyf"][name]
+    lean = math.tan(math.radians(-font["post"].italicAngle))
+    contours, start = [], 0
+    for end in glyph.endPtsOfContours:
+        contours.append([y for _, y in glyph.coordinates[start : end + 1]])
+        start = end + 1
+    bar = min(contours, key=lambda ys: max(ys) - min(ys))
+    hyphen = [y for _, y in font["glyf"]["hyphen"].coordinates]
+    rise = round((min(hyphen) + max(hyphen) - min(bar) - max(bar)) / 2)
+    # A glyph that moves down must also move along the italic angle.
+    glyph.coordinates.translate((lean * rise, rise))
+    glyph.recalcBounds(font["glyf"])
+    font["hmtx"][name] = (font["hmtx"][name][0], glyph.xMin)
+
+
+def pen_contours(glyph):
+    """The contours of a glyph, each as the pen calls that draw it."""
+    recording = RecordingPen()
+    glyph.draw(recording)
+    contours = [[]]
+    for call in recording.value:
+        contours[-1].append(call)
+        if call[0] == "closePath":
+            contours.append([])
+    return contours[:-1]
+
+
+def draw_comment_open(font, name):
+    """Draw <!-- with the arrow of <- and its line at the height of -. The ! stays."""
+    glyf = font["glyf"]
+    glyphs = font.getGlyphSet()
+    lean = math.tan(math.radians(-font["post"].italicAngle))
+
+    def points(contour):
+        return [point for _, call_points in contour for point in call_points]
+
+    def upright_xs(contour):
+        return [x - lean * y for x, y in points(contour)]
+
+    # The ! is a moved copy of the glyph !, with the arrow before it and the line after
+    # it. Rounding can shift single points of the copy by one unit.
+    def moved_copy(contour, other):
+        ours, theirs = points(contour), points(other)
+        dxs = [x - other_x for (x, _), (other_x, _) in zip(ours, theirs)]
+        dys = [y - other_y for (_, y), (_, other_y) in zip(ours, theirs)]
+        same_shape = max(dxs) - min(dxs) <= 1 and max(dys) - min(dys) <= 1
+        return len(ours) == len(theirs) and same_shape
+
+    contours = pen_contours(glyphs[name])
+    exclam = pen_contours(glyphs["exclam"])
+    bang = [c for c in contours if any(moved_copy(c, other) for other in exclam)]
+    bang_xs = [x for contour in bang for x in upright_xs(contour)]
+    arrow = [c for c in contours if max(upright_xs(c)) < min(bang_xs)]
+    line = [c for c in contours if min(upright_xs(c)) > max(bang_xs)]
+    assert bang and arrow and line, name + " is not an arrow, a ! and a line"
+    assert len(bang) + len(arrow) + len(line) == len(contours), name + " has more parts"
+
+    hyphen = [y for _, y in glyf["hyphen"].coordinates]
+    line_ys = [y for contour in line for _, y in points(contour)]
+    rise = round((min(hyphen) + max(hyphen) - min(line_ys) - max(line_ys)) / 2)
+    pen = TTGlyphPen(None)
+    draw_arrow(pen, font, "less", 0, max(x for contour in arrow for x in upright_xs(contour)))
+    for contour in bang:
+        replayRecording(contour, pen)
+    # A line that moves down must also move along the italic angle.
+    lowered = TransformPen(pen, (1, 0, 0, 1, lean * rise, rise))
+    for contour in line:
+        replayRecording(contour, lowered)
+    glyph = pen.glyph()
+    # Bar and head overlap, see draw_arrow_ligature.
+    glyph.flags[0] |= flagOverlapSimple
+    glyph.recalcBounds(glyf)
+    glyf[name] = glyph
+    font["hmtx"][name] = (font["hmtx"][name][0], glyph.xMin)
+
+
 def draw_colon_equal(font, name):
     """Draw := as one glyph over two cells: a period on each bar of the =, then the =."""
     glyf = font["glyf"]
@@ -533,6 +718,12 @@ def main(source):
 
         for opening, closing in PARENS:
             rebuild_parens(font, opening, closing)
+
+        for name, characters in ARROWS.items():
+            draw_arrow_ligature(font, name, characters)
+        for name in LOWERED_ARROWS:
+            lower_arrow(font, name)
+        draw_comment_open(font, COMMENT_OPEN)
 
         draw_colon_equal(font, COLON_EQUAL)
         add_ligature(font, ["colon", "equal"], COLON_EQUAL, COLON_EQUAL_NOT_NEXT_TO)
