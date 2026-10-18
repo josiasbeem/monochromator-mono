@@ -68,12 +68,16 @@ SLANTED_BARS = {
 # a straight stem, corners that turn inward, and flat ends.
 # Pairs of (opening, closing) glyphs. Round shapes look smaller than [ and { of the
 # same size, so the brackets grow by a share of their height at each end and reach
-# some units further inward. The inner corner takes the same share of the height in
-# every weight, so bold brackets stay round inside and do not look like [.
+# some units further inward. The inner corner takes at least the same share of the
+# height in every weight, so bold brackets stay round inside and do not look like [.
+# The straight part of the stem takes at most a share of the height. Otherwise the
+# thin stroke of Regular and Italic leaves a long straight stem, and the brackets
+# look like [ with round corners.
 PARENS = [("parenleft", "parenright"), ("parenleft.case", "parenright.case")]
 PAREN_GROW = 0.04
 PAREN_WIDEN = 40
 PAREN_INNER_CORNER = 0.19
+PAREN_STRAIGHT = 0.20
 
 # Recursive draws -> and <- with a tapering bar in an open head, higher than - and >.
 # The build draws them from - and > or <, each in the cell of its character, and runs
@@ -319,6 +323,10 @@ def rebuild_parens(font, opening, closing):
     reach = max(x - lean * y for x, y in glyf[opening].coordinates) + PAREN_WIDEN
     grow = PAREN_GROW * (top - bottom)
     bottom, top = bottom - grow, top + grow
+    height = top - bottom
+    round_inside = stroke + PAREN_INNER_CORNER * height
+    short_stem = (1 - PAREN_STRAIGHT) * height / 2
+    corner = max(round_inside, short_stem)
     advance = font["hmtx"][opening][0]
 
     # The closing bracket mirrors the opening one around the axis of Recursive's own
@@ -334,7 +342,6 @@ def rebuild_parens(font, opening, closing):
         # draw_paren runs counterclockwise; the mirror for the closing one turns it.
         outline = Cu2QuPen(pen, max_err=1.0, reverse_direction=not mirror)
         slanted = TransformPen(outline, (flip, 0, lean, 1, shift, 0))
-        corner = stroke + PAREN_INNER_CORNER * (top - bottom)
         draw_paren(slanted, start, reach, bottom, top, stroke, corner)
         glyph = pen.glyph()
         glyph.recalcBounds(glyf)

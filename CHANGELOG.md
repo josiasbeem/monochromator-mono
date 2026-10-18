@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.005] - 2026-10-18
+
+### Changed
+
+- Make round brackets `(` and `)` rounder in Regular and Italic.
+
 ## [1.004] - 2026-10-17
 
 ### Changed
@@ -46,6 +52,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Code ligatures on by default.
 - Stylistic set `ss12` (simplified `@`) on by default.
 
+[1.005]: https://codeberg.org/beem/monochromator-mono/compare/v1.004...v1.005
 [1.004]: https://codeberg.org/beem/monochromator-mono/compare/v1.003...v1.004
 [1.003]: https://codeberg.org/beem/monochromator-mono/compare/v1.002...v1.003
 [1.002]: https://codeberg.org/beem/monochromator-mono/compare/v1.001...v1.002
