@@ -38,7 +38,7 @@ The build makes four static cuts from the variable font:
 Get the fonts from the [build workflow](https://github.com/josiasbeem/monochromator-mono/actions) artifact. Then install them with the font manager of your system.
 
 <details>
-<summary><img src="https://img.shields.io/badge/NixOS-5277C3?logo=nixos&logoColor=white&style=flat-square" alt="NixOS" /></summary>
+<summary><picture><img src="https://img.shields.io/badge/NixOS-5277C3?logo=nixos&logoColor=white&style=flat-square" alt="NixOS" /></picture></summary>
 
 <br>
 
