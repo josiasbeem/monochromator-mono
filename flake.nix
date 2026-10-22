@@ -33,7 +33,7 @@
 
         meta = {
           description = "The code font for the Monochromator theme, a fork of Recursive";
-          homepage = "https://codeberg.org/beem/monochromator-mono";
+          homepage = "https://github.com/josiasbeem/monochromator-mono";
           license = pkgs.lib.licenses.ofl;
         };
       };

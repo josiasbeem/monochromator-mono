@@ -52,9 +52,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Code ligatures on by default.
 - Stylistic set `ss12` (simplified `@`) on by default.
 
-[1.005]: https://codeberg.org/beem/monochromator-mono/compare/v1.004...v1.005
-[1.004]: https://codeberg.org/beem/monochromator-mono/compare/v1.003...v1.004
-[1.003]: https://codeberg.org/beem/monochromator-mono/compare/v1.002...v1.003
-[1.002]: https://codeberg.org/beem/monochromator-mono/compare/v1.001...v1.002
-[1.001]: https://codeberg.org/beem/monochromator-mono/compare/v1.000...v1.001
-[1.000]: https://codeberg.org/beem/monochromator-mono/src/tag/v1.000
+[1.005]: https://github.com/josiasbeem/monochromator-mono/compare/v1.004...v1.005
+[1.004]: https://github.com/josiasbeem/monochromator-mono/compare/v1.003...v1.004
+[1.003]: https://github.com/josiasbeem/monochromator-mono/compare/v1.002...v1.003
+[1.002]: https://github.com/josiasbeem/monochromator-mono/compare/v1.001...v1.002
+[1.001]: https://github.com/josiasbeem/monochromator-mono/compare/v1.000...v1.001
+[1.000]: https://github.com/josiasbeem/monochromator-mono/tree/v1.000

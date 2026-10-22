@@ -2,11 +2,11 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Version-1.005-%23e7e7e7?style=flat-square&labelColor=%23393941" alt="Version" />
-  <a href="https://codeberg.org/beem/monochromator-mono/raw/branch/master/OFL.txt"><img src="https://img.shields.io/badge/License-OFL--1.1-%23e7e7e7?style=flat-square&labelColor=%23393941&logo=opensourceinitiative&logoColor=%23e7e7e7" alt="License" /></a>
+  <a href="https://raw.githubusercontent.com/josiasbeem/monochromator-mono/master/OFL.txt"><img src="https://img.shields.io/badge/License-OFL--1.1-%23e7e7e7?style=flat-square&labelColor=%23393941&logo=opensourceinitiative&logoColor=%23e7e7e7" alt="License" /></a>
 </p>
 
 <p align="center">
-  The <b>code font</b> for the <a href="https://codeberg.org/beem/monochromator">Monochromator</a> theme
+  The <b>code font</b> for the <a href="https://github.com/josiasbeem/monochromator">Monochromator</a> theme
 </p>
 
 ## Changes
@@ -35,7 +35,7 @@ The build makes four static cuts from the variable font:
 
 ## Installation
 
-Get the fonts from the [build workflow](https://codeberg.org/beem/monochromator-mono/actions) artifact. Then install them with the font manager of your system.
+Get the fonts from the [build workflow](https://github.com/josiasbeem/monochromator-mono/actions) artifact. Then install them with the font manager of your system.
 
 <details>
 <summary><img src="https://img.shields.io/badge/NixOS-5277C3?logo=nixos&logoColor=white&style=flat-square" alt="NixOS" /></summary>
@@ -46,7 +46,7 @@ Get the fonts from the [build workflow](https://codeberg.org/beem/monochromator-
 
 ```nix
 monochromator-mono = {
-  url = "git+https://codeberg.org/beem/monochromator-mono";
+  url = "github:josiasbeem/monochromator-mono";
   inputs.nixpkgs.follows = "nixpkgs";
 };
 ```
