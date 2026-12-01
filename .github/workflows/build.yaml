@@ -3,6 +3,9 @@ name: build
 on:
   push:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,3 +32,46 @@ jobs:
         with:
           name: monochromator-mono
           path: dist/
+
+  release:
+    # A pushed tag like v1.006 publishes the fonts as a GitHub release.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: monochromator-mono
+          path: dist/
+
+      # The README links releases/latest/download/monochromator-mono.zip,
+      # so the file name must stay the same in every release.
+      - name: Pack fonts and license
+        run: zip --junk-paths monochromator-mono.zip dist/*
+
+      - name: Take release notes from the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v heading="## [$version]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "CHANGELOG.md has no section for $version" >&2
+            exit 1
+          fi
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" monochromator-mono.zip \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file notes.md
