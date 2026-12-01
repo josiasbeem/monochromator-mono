@@ -14,43 +14,43 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Draw arrows `->`, `<-` and `-->` from `-` and `>` or `<`.
+- Draw the arrows `->`, `<-` and `-->` from the `-`, `>` and `<` glyphs.
 - Lower all arrow ligatures, including `<!--`, to the height of `-` and `=>`.
-- Center `<=` and `>=` ligatures in their two cells.
-- Narrow `<=` and `>=` ligatures back to the width of Recursive.
+- Center the `<=` and `>=` ligatures in their two cells.
+- Narrow `<=` and `>=` back to Recursive's width.
 
 ## [1.003] - 2026-10-17
 
 ### Added
 
-- `:=` ligature with the colon dots at the height of the `=` bars.
+- `:=` ligature, with the colon dots level with the bars of `=`.
 - Multiplication sign `×` for the `x` in hex numbers like `0xFF` and sizes like `1920x1080`.
 
 ### Changed
 
 - Draw round brackets `(` and `)` with a straight stem and flat ends.
-- Make `<=` and `>=` ligatures 15 % wider.
+- Make the `<=` and `>=` ligatures 15% wider.
 
 ## [1.002] - 2026-10-17
 
 ### Changed
 
-- Lower `<=` and `>=` ligatures to the height of `<` and `>`.
+- Lower the `<=` and `>=` ligatures to the height of `<` and `>`.
 
 ## [1.001] - 2026-10-17
 
 ### Changed
 
-- Use a flat bar on the baseline for `<=` and `>=` ligatures.
+- Give `<=` and `>=` a flat bar on the baseline.
 
 ## [1.000] - 2026-09-18
 
 ### Added
 
-- Regular, Bold, Italic and Bold Italic cuts from the Recursive variable font.
-- Heavier bold cuts and casual italic cuts.
+- Regular, Bold, Italic and Bold Italic styles, built from Recursive's variable font.
+- Heavier bold and casual italics.
 - Code ligatures on by default.
-- Stylistic set `ss12` (simplified `@`) on by default.
+- Simpler `@` (stylistic set `ss12`) on by default.
 
 [1.005]: https://github.com/josiasbeem/monochromator-mono/compare/v1.004...v1.005
 [1.004]: https://github.com/josiasbeem/monochromator-mono/compare/v1.003...v1.004

@@ -10,7 +10,7 @@
     systems = ["x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"];
     forEachSystem = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
 
-    # The source font
+    # Recursive's variable font, the source of all four styles
     recursive = pkgs:
       pkgs.fetchurl {
         url = "https://raw.githubusercontent.com/arrowtype/recursive/v1.085/fonts/ArrowType-Recursive-1.085/Recursive_Desktop/Recursive_VF_1.085.ttf";
@@ -32,7 +32,7 @@
         installPhase = "install -Dm644 dist/*.ttf -t $out/share/fonts/truetype";
 
         meta = {
-          description = "The code font for the Monochromator theme, a fork of Recursive";
+          description = "Code font for the Monochromator theme, a fork of Recursive";
           homepage = "https://github.com/josiasbeem/monochromator-mono";
           license = pkgs.lib.licenses.ofl;
         };
