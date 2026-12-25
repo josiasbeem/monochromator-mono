@@ -48,7 +48,6 @@ Without overlays, use the flake's `packages.default` output instead.
 Monochromator Mono is a fork of [Recursive](https://github.com/arrowtype/recursive) with a few changes:
 
 - Bold is heavier.
-- Italics use Recursive's casual style, so they stand out from upright text.
 - Code ligatures and the simpler `@` (stylistic set `ss12`) are on by default.
 - `<=` and `>=` have a flat bar on the baseline and are as tall as `<` and `>`.
 - Round brackets `(` and `)` have a straight stem and flat ends.
@@ -60,12 +59,12 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 The build turns Recursive's variable font into four static styles:
 
-| Style       | Weight | Slant | Casual | Cursive |
-|-------------|--------|-------|--------|---------|
-| Regular     | 400    | 0     | 0      | 0       |
-| Bold        | 850    | 0     | 0      | 0       |
-| Italic      | 400    | -15   | 0.5    | 1       |
-| Bold Italic | 850    | -15   | 0.5    | 1       |
+| Style       | Weight | Slant | Cursive |
+|-------------|--------|-------|---------|
+| Regular     | 400    | 0     | 0       |
+| Bold        | 850    | 0     | 0       |
+| Italic      | 400    | -15   | 1       |
+| Bold Italic | 850    | -15   | 1       |
 
 ## Building from source
 

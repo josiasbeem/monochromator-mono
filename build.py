@@ -44,14 +44,8 @@ DIST = Path(__file__).parent / "dist"
 CUTS = [
     ("Regular", dict(MONO=1, CASL=0, wght=400, slnt=0, CRSV=0), 400, False, False),
     ("Bold", dict(MONO=1, CASL=0, wght=850, slnt=0, CRSV=0), 850, True, False),
-    ("Italic", dict(MONO=1, CASL=0.5, wght=400, slnt=-15, CRSV=1), 400, False, True),
-    (
-        "Bold Italic",
-        dict(MONO=1, CASL=0.5, wght=850, slnt=-15, CRSV=1),
-        850,
-        True,
-        True,
-    ),
+    ("Italic", dict(MONO=1, CASL=0, wght=400, slnt=-15, CRSV=1), 400, False, True),
+    ("Bold Italic", dict(MONO=1, CASL=0, wght=850, slnt=-15, CRSV=1), 850, True, True),
 ]
 
 # In Recursive, these ligatures have a slanted bar and an arm that rises above < and >.

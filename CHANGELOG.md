@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.006] - 2026-12-25
+
+### Changed
+
+- Remove Recursive's casual style from Italic and Bold Italic, so strokes end flat, as in Regular and Bold.
+
 ## [1.005] - 2026-10-18
 
 ### Changed
@@ -52,6 +58,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Code ligatures on by default.
 - Simpler `@` (stylistic set `ss12`) on by default.
 
+[1.006]: https://github.com/josiasbeem/monochromator-mono/compare/v1.005...v1.006
 [1.005]: https://github.com/josiasbeem/monochromator-mono/compare/v1.004...v1.005
 [1.004]: https://github.com/josiasbeem/monochromator-mono/compare/v1.003...v1.004
 [1.003]: https://github.com/josiasbeem/monochromator-mono/compare/v1.002...v1.003
