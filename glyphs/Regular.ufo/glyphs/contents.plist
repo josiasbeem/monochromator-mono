@@ -64,6 +64,8 @@
     <string>colon_equal.code.glif</string>
     <key>equal</key>
     <string>equal.glif</string>
+    <key>f.mono</key>
+    <string>f.mono.glif</string>
     <key>greater_equal.code</key>
     <string>greater_equal.code.glif</string>
     <key>greater_greater_hyphen.code</key>

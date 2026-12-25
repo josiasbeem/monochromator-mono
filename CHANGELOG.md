@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Straighten the legs of `K` and `R` and the tail of `Q`.
 - Give `J` a longer and rounder hook.
 - Give `i` and `l` a full foot in Italic and Bold Italic, and draw `r`, `v` and `w` plainer.
+- Lower the crossbar of `f` in Regular to the height it has in Bold.
 
 ## [1.005] - 2026-10-18
 
