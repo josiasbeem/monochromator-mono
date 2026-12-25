@@ -30,6 +30,10 @@ DIST = ROOT / "dist"
 # glyph and feature that isn't ours.
 RECURSIVE = ROOT / "recursive" / "Recursive_VF_1.085.ttf"
 
+# fontTools packs GSUB and GPOS in another way when uharfbuzz is installed, as in the dev
+# shell. With this turned off, every build gives the same files.
+FONTTOOLS_CONFIG = {"fontTools.ttLib.tables.otBase:USE_HARFBUZZ_REPACKER": False}
+
 # Our own glyphs, one UFO per style.
 GLYPHS = ROOT / "glyphs"
 
@@ -293,7 +297,7 @@ def main():
     print("build " + build)
 
     for style, axes in CUTS:
-        recursive = TTFont(RECURSIVE)
+        recursive = TTFont(RECURSIVE, cfg=FONTTOOLS_CONFIG)
         font = instancer.instantiateVariableFont(recursive, axes)
         remove_axis_names(font)
         set_names(font, style, build)

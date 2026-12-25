@@ -75,7 +75,9 @@ The build turns Recursive's variable font into four static styles:
 nix build
 ```
 
-The fonts end up in `result/share/fonts/truetype`. While working on the font, `nix develop --command python3 build.py` writes them to `dist/` instead.
+The fonts end up in `result/share/fonts/truetype`.
+
+While working on the font, open a shell with `nix develop`. There, `python3 build.py` writes the fonts to `dist/`, and `python3 check.py` checks them.
 
 The build combines two folders: Recursive's original font in `recursive/` and our own glyphs in `glyphs/`.
 

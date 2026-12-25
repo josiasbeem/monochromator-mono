@@ -10,15 +10,13 @@
     systems = ["x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"];
     forEachSystem = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
 
-    python = pkgs: pkgs.python3.withPackages (p: [p.fonttools]);
-
     monochromator-mono = pkgs:
       pkgs.stdenvNoCC.mkDerivation {
         pname = "monochromator-mono";
         version = "1.005";
         src = ./.;
 
-        nativeBuildInputs = [(python pkgs)];
+        nativeBuildInputs = [(pkgs.python3.withPackages (p: [p.fonttools]))];
 
         buildPhase = "python3 build.py";
         installPhase = "install -Dm644 dist/*.ttf -t $out/share/fonts/truetype";
@@ -36,7 +34,11 @@
 
     devShells = forEachSystem (pkgs: {
       default = pkgs.mkShell {
-        packages = [(python pkgs)];
+        # The build only needs fonttools. check.py uses HarfBuzz and the OpenType Sanitizer.
+        packages = [
+          (pkgs.python3.withPackages (p: [p.fonttools p.uharfbuzz]))
+          pkgs.opentype-sanitizer
+        ];
       };
     });
   };
