@@ -10,13 +10,6 @@
     systems = ["x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"];
     forEachSystem = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
 
-    # Recursive's variable font, the source of all four styles
-    recursive = pkgs:
-      pkgs.fetchurl {
-        url = "https://raw.githubusercontent.com/arrowtype/recursive/v1.085/fonts/ArrowType-Recursive-1.085/Recursive_Desktop/Recursive_VF_1.085.ttf";
-        hash = "sha256-ZTIhykZ/RzL+aFasST9sQJ6fVqdnSr42sjZKzIl5b3w=";
-      };
-
     python = pkgs: pkgs.python3.withPackages (p: [p.fonttools]);
 
     monochromator-mono = pkgs:
@@ -26,7 +19,6 @@
         src = ./.;
 
         nativeBuildInputs = [(python pkgs)];
-        RECURSIVE_VF = recursive pkgs;
 
         buildPhase = "python3 build.py";
         installPhase = "install -Dm644 dist/*.ttf -t $out/share/fonts/truetype";
@@ -45,7 +37,6 @@
     devShells = forEachSystem (pkgs: {
       default = pkgs.mkShell {
         packages = [(python pkgs)];
-        RECURSIVE_VF = recursive pkgs;
       };
     });
   };

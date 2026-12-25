@@ -74,6 +74,8 @@ nix build
 
 The fonts end up in `result/share/fonts/truetype`. While working on the font, `nix develop --command python3 build.py` writes them to `dist/` instead.
 
+The build combines two folders: Recursive's original font in `recursive/` and our own glyphs in `glyphs/`.
+
 ## License
 
 Copyright © 2020 The Recursive Project Authors<br>

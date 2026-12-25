@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="parenright.case" format="2">
+  <advance width="600"/>
+  <outline>
+    <contour>
+      <point x="20" y="765" type="line"/>
+      <point x="110" y="765"/>
+      <point x="267" y="709"/>
+      <point x="386" y="610"/>
+      <point x="453" y="480"/>
+      <point x="453" y="406" type="qcurve"/>
+      <point x="453" y="271" type="line"/>
+      <point x="453" y="196"/>
+      <point x="386" y="66"/>
+      <point x="267" y="-33"/>
+      <point x="110" y="-89"/>
+      <point x="20" y="-89" type="qcurve"/>
+      <point x="20" y="108" type="line"/>
+      <point x="85" y="108"/>
+      <point x="192" y="152"/>
+      <point x="256" y="226"/>
+      <point x="256" y="271" type="qcurve"/>
+      <point x="256" y="406" type="line"/>
+      <point x="256" y="451"/>
+      <point x="192" y="524"/>
+      <point x="85" y="568"/>
+      <point x="20" y="568" type="qcurve"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.truetype.overlap</key>
+      <false/>
+    </dict>
+  </lib>
+</glyph>

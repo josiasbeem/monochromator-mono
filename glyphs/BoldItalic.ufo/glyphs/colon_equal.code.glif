@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="colon_equal.code" format="2">
+  <advance width="1200"/>
+  <outline>
+    <component base="period" xOffset="62" yOffset="335"/>
+    <component base="period" xOffset="-8" yOffset="73"/>
+    <component base="equal" xOffset="488"/>
+  </outline>
+</glyph>

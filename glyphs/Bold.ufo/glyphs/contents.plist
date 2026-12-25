@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>colon_equal.code</key>
+    <string>colon_equal.code.glif</string>
+    <key>equal</key>
+    <string>equal.glif</string>
+    <key>greater_equal.code</key>
+    <string>greater_equal.code.glif</string>
+    <key>greater_greater_hyphen.code</key>
+    <string>greater_greater_hyphen.code.glif</string>
+    <key>greater_hyphen.code</key>
+    <string>greater_hyphen.code.glif</string>
+    <key>hyphen_greater.code</key>
+    <string>hyphen_greater.code.glif</string>
+    <key>hyphen_hyphen_greater.code</key>
+    <string>hyphen_hyphen_greater.code.glif</string>
+    <key>hyphen_less.code</key>
+    <string>hyphen_less.code.glif</string>
+    <key>hyphen_less_less.code</key>
+    <string>hyphen_less_less.code.glif</string>
+    <key>less_equal.code</key>
+    <string>less_equal.code.glif</string>
+    <key>less_exclam_hyphen_hyphen.code</key>
+    <string>less_exclam_hyphen_hyphen.code.glif</string>
+    <key>less_hyphen.code</key>
+    <string>less_hyphen.code.glif</string>
+    <key>multiply</key>
+    <string>multiply.glif</string>
+    <key>parenleft</key>
+    <string>parenleft.glif</string>
+    <key>parenleft.case</key>
+    <string>parenleft.case.glif</string>
+    <key>parenright</key>
+    <string>parenright.glif</string>
+    <key>parenright.case</key>
+    <string>parenright.case.glif</string>
+    <key>period</key>
+    <string>period.glif</string>
+    <key>x.multiply</key>
+    <string>x.multiply.glif</string>
+  </dict>
+</plist>
