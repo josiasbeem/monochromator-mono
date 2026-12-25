@@ -2,6 +2,64 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
   <dict>
+    <key>B</key>
+    <string>B_.glif</string>
+    <key>D</key>
+    <string>D_.glif</string>
+    <key>Dcaron</key>
+    <string>D_caron.glif</string>
+    <key>Dcroat</key>
+    <string>D_croat.glif</string>
+    <key>E</key>
+    <string>E_.glif</string>
+    <key>Edotaccent</key>
+    <string>E_dotaccent.glif</string>
+    <key>Eth</key>
+    <string>E_th.glif</string>
+    <key>F</key>
+    <string>F_.glif</string>
+    <key>J</key>
+    <string>J_.glif</string>
+    <key>Jcircumflex</key>
+    <string>J_circumflex.glif</string>
+    <key>K</key>
+    <string>K_.glif</string>
+    <key>L</key>
+    <string>L_.glif</string>
+    <key>L.sans</key>
+    <string>L_.sans.glif</string>
+    <key>Lacute</key>
+    <string>L_acute.glif</string>
+    <key>Lacute.sans</key>
+    <string>L_acute.sans.glif</string>
+    <key>Lcaron</key>
+    <string>L_caron.glif</string>
+    <key>Lcaron.sans</key>
+    <string>L_caron.sans.glif</string>
+    <key>Ldot</key>
+    <string>L_dot.glif</string>
+    <key>Ldot.sans</key>
+    <string>L_dot.sans.glif</string>
+    <key>Lslash</key>
+    <string>L_slash.glif</string>
+    <key>Lslash.sans</key>
+    <string>L_slash.sans.glif</string>
+    <key>P</key>
+    <string>P_.glif</string>
+    <key>Q</key>
+    <string>Q_.glif</string>
+    <key>R</key>
+    <string>R_.glif</string>
+    <key>Rcaron</key>
+    <string>R_caron.glif</string>
+    <key>U</key>
+    <string>U_.glif</string>
+    <key>Uhungarumlaut</key>
+    <string>U_hungarumlaut.glif</string>
+    <key>Z</key>
+    <string>Z_.glif</string>
+    <key>Zdotaccent</key>
+    <string>Z_dotaccent.glif</string>
     <key>colon_equal.code</key>
     <string>colon_equal.code.glif</string>
     <key>equal</key>
@@ -38,6 +96,70 @@
     <string>parenright.case.glif</string>
     <key>period</key>
     <string>period.glif</string>
+    <key>uni013B</key>
+    <string>uni013B_.glif</string>
+    <key>uni013B.sans</key>
+    <string>uni013B_.sans.glif</string>
+    <key>uni01C4</key>
+    <string>uni01C_4.glif</string>
+    <key>uni01C5</key>
+    <string>uni01C_5.glif</string>
+    <key>uni01C7</key>
+    <string>uni01C_7.glif</string>
+    <key>uni01C8</key>
+    <string>uni01C_8.glif</string>
+    <key>uni01F1</key>
+    <string>uni01F_1.glif</string>
+    <key>uni01F2</key>
+    <string>uni01F_2.glif</string>
+    <key>uni0204</key>
+    <string>uni0204.glif</string>
+    <key>uni0210</key>
+    <string>uni0210.glif</string>
+    <key>uni0214</key>
+    <string>uni0214.glif</string>
+    <key>uni0301.case</key>
+    <string>uni0301.case.glif</string>
+    <key>uni0302.case</key>
+    <string>uni0302.case.glif</string>
+    <key>uni0315</key>
+    <string>uni0315.glif</string>
+    <key>uni0326.case</key>
+    <string>uni0326.case.glif</string>
+    <key>uni0337.case</key>
+    <string>uni0337.case.glif</string>
+    <key>uni0E3F</key>
+    <string>uni0E_3F_.glif</string>
+    <key>uni1E0C</key>
+    <string>uni1E_0C_.glif</string>
+    <key>uni1E0E</key>
+    <string>uni1E_0E_.glif</string>
+    <key>uni1E36</key>
+    <string>uni1E_36.glif</string>
+    <key>uni1E36.sans</key>
+    <string>uni1E_36.sans.glif</string>
+    <key>uni1E3A</key>
+    <string>uni1E_3A_.glif</string>
+    <key>uni1E3A.sans</key>
+    <string>uni1E_3A_.sans.glif</string>
+    <key>uni1E5A</key>
+    <string>uni1E_5A_.glif</string>
+    <key>uni1E5E</key>
+    <string>uni1E_5E_.glif</string>
+    <key>uni1E92</key>
+    <string>uni1E_92.glif</string>
+    <key>uni1E9E</key>
+    <string>uni1E_9E_.glif</string>
+    <key>uni1EC6</key>
+    <string>uni1E_C_6.glif</string>
+    <key>uni1EF0</key>
+    <string>uni1E_F_0.glif</string>
+    <key>uni20AD</key>
+    <string>uni20A_D_.glif</string>
+    <key>uni20B9</key>
+    <string>uni20B_9.glif</string>
+    <key>uni20BF</key>
+    <string>uni20B_F_.glif</string>
     <key>x.multiply</key>
     <string>x.multiply.glif</string>
   </dict>

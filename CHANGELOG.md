@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Remove Recursive's casual style from Italic and Bold Italic, so strokes end flat, as in Regular and Bold.
+- Remove the spurs from `B`, `D`, `E`, `F`, `P`, `R` and `U`, and the hooks from `L` and `Z`.
+- Straighten the legs of `K` and `R` and the tail of `Q`.
+- Give `J` a longer and rounder hook.
 
 ## [1.005] - 2026-10-18
 
