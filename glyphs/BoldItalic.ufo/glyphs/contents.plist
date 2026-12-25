@@ -130,8 +130,12 @@
     <string>parenright.glif</string>
     <key>parenright.case</key>
     <string>parenright.case.glif</string>
+    <key>percent</key>
+    <string>percent.glif</string>
     <key>period</key>
     <string>period.glif</string>
+    <key>perthousand</key>
+    <string>perthousand.glif</string>
     <key>r.italic</key>
     <string>r.italic.glif</string>
     <key>rcaron.italic</key>
