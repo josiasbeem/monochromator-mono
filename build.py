@@ -103,6 +103,17 @@ def set_names(font, style, build):
         font["name"].setName(value, name_id, 1, 0, 0)  # Macintosh, English
 
 
+def mark_monospaced(font):
+    """Say in every place that the font is monospaced. Programs like Windows Terminal only
+    list fonts that say so."""
+    font["post"].isFixedPitch = 1
+    os2 = font["OS/2"]
+    os2.panose.bFamilyType = 2  # Latin text, it decides what the other digits mean
+    os2.panose.bProportion = 9  # monospaced
+    # The average of all glyphs would be wider than a cell, because of the wide ligatures.
+    os2.xAvgCharWidth = font["hmtx"]["space"][0]
+
+
 def raise_underline(font):
     """Move the line under underlined text up to just below the _.
 
@@ -277,6 +288,7 @@ def main():
         font = instancer.instantiateVariableFont(recursive, axes)
         set_names(font, style, build)
         instancer.setRibbiBits(font)  # bold and italic, by the name of the style
+        mark_monospaced(font)
         raise_underline(font)
 
         enable_code_ligatures(font)
@@ -287,8 +299,6 @@ def main():
         add_rules(font)
         add_caret(font, "colon_equal.code", font["hmtx"]["colon"][0])
         set_side_bearings(font)
-        # xAvgCharWidth averages over all glyphs, so the new glyphs change it.
-        font["OS/2"].recalcAvgCharWidth(font)
 
         target = DIST / ("MonochromatorMono-" + file_name + ".ttf")
         font.save(target)

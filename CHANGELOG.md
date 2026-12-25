@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Open the nearly closed holes of `%` and `‰` in Bold and Bold Italic.
+- Mark the fonts as monospaced, so programs like Windows Terminal list them with the other code fonts.
 
 ## [1.005] - 2026-10-18
 
