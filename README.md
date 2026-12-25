@@ -58,7 +58,11 @@ Monochromator Mono is a fork of [Recursive](https://github.com/arrowtype/recursi
 - All arrows, from `->` and `=>` to `→`, have straight bars and matching heads.
 - In editors like VS Code, underlines sit closer to the text.
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+This is Regular next to Recursive. Red parts are gone, and green parts are new:
+
+![Regular, with Recursive on the left and Monochromator Mono on the right](glyphs/Regular.png)
+
+The [full comparison](glyphs/README.md) also shows the other styles and explains the changes. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 The build turns Recursive's variable font into four static styles:
 

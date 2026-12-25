@@ -34,9 +34,10 @@
 
     devShells = forEachSystem (pkgs: {
       default = pkgs.mkShell {
-        # The build only needs fonttools. check.py uses HarfBuzz and the OpenType Sanitizer.
+        # The build only needs fonttools. compare.py draws with Pillow, and check.py uses
+        # HarfBuzz and the OpenType Sanitizer.
         packages = [
-          (pkgs.python3.withPackages (p: [p.fonttools p.uharfbuzz]))
+          (pkgs.python3.withPackages (p: [p.fonttools p.pillow p.uharfbuzz]))
           pkgs.opentype-sanitizer
         ];
       };

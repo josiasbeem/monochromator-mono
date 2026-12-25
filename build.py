@@ -34,7 +34,7 @@ RECURSIVE = ROOT / "recursive" / "Recursive_VF_1.085.ttf"
 # shell. With this turned off, every build gives the same files.
 FONTTOOLS_CONFIG = {"fontTools.ttLib.tables.otBase:USE_HARFBUZZ_REPACKER": False}
 
-# Our own glyphs, one UFO per style.
+# Our own glyphs, one UFO per style. glyphs/README.md says what's different about them.
 GLYPHS = ROOT / "glyphs"
 
 # MONO, CASL and CRSV are Recursive's own axes: monospace, casual and cursive.
