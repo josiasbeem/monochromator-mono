@@ -15,6 +15,7 @@ from fontTools.varLib import instancer
 
 FAMILY = "Monochromator Mono"
 VERSION = "1.005"
+VENDOR = "MCHR"
 ORIGIN = "Fork of Recursive by The Recursive Project Authors (github.com/arrowtype/recursive)."
 # OFL section 2: every copy must carry the copyright notice. Keep in sync with OFL.txt.
 COPYRIGHT = (
@@ -79,8 +80,16 @@ def build_id():
     return digest.hexdigest()[:8]
 
 
+def remove_axis_names(font):
+    """Remove Recursive's STAT table, which names the axes of the variable font. On Windows,
+    it can keep Bold and Italic from being linked to Regular."""
+    del font["STAT"]
+    font["name"].removeUnusedNames(font)
+
+
 def set_names(font, style, build):
     font["head"].fontRevision = float(VERSION)
+    font["OS/2"].achVendID = VENDOR
 
     postscript = (FAMILY + "-" + style).replace(" ", "")
     full = FAMILY if style == "Regular" else FAMILY + " " + style
@@ -88,7 +97,7 @@ def set_names(font, style, build):
         0: COPYRIGHT,
         1: FAMILY,  # family
         2: style,  # subfamily
-        3: VERSION + ";MCHR;" + postscript + ";" + build,  # unique identifier
+        3: ";".join([VERSION, VENDOR, postscript, build]),  # unique identifier
         4: full,  # full name
         5: "Version " + VERSION + "; build " + build,  # version string
         6: postscript,  # PostScript name, no spaces
@@ -286,6 +295,7 @@ def main():
     for style, axes in CUTS:
         recursive = TTFont(RECURSIVE)
         font = instancer.instantiateVariableFont(recursive, axes)
+        remove_axis_names(font)
         set_names(font, style, build)
         instancer.setRibbiBits(font)  # bold and italic, by the name of the style
         mark_monospaced(font)
