@@ -13,7 +13,7 @@
     monochromator-mono = pkgs:
       pkgs.stdenvNoCC.mkDerivation {
         pname = "monochromator-mono";
-        version = "1.005";
+        version = "1.006";
         src = ./.;
 
         nativeBuildInputs = [(pkgs.python3.withPackages (p: [p.fonttools]))];

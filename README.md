@@ -1,7 +1,7 @@
 <h1 align="center">Monochromator Mono</h1>
 
 <p align="center">
-  <a href="https://github.com/josiasbeem/monochromator-mono/releases/latest"><img src="https://img.shields.io/badge/Version-1.005-%23e7e7e7?style=flat-square&labelColor=%23393941" alt="Version" /></a>
+  <a href="https://github.com/josiasbeem/monochromator-mono/releases/latest"><img src="https://img.shields.io/badge/Version-1.006-%23e7e7e7?style=flat-square&labelColor=%23393941" alt="Version" /></a>
   <a href="https://raw.githubusercontent.com/josiasbeem/monochromator-mono/master/OFL.txt"><img src="https://img.shields.io/badge/License-OFL--1.1-%23e7e7e7?style=flat-square&labelColor=%23393941&logo=opensourceinitiative&logoColor=%23e7e7e7" alt="License" /></a>
 </p>
 

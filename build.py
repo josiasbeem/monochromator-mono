@@ -14,7 +14,7 @@ from fontTools.ufoLib import UFOReader
 from fontTools.varLib import instancer
 
 FAMILY = "Monochromator Mono"
-VERSION = "1.005"
+VERSION = "1.006"
 VENDOR = "MCHR"
 ORIGIN = "Fork of Recursive by The Recursive Project Authors (github.com/arrowtype/recursive)."
 # OFL section 2: every copy must carry the copyright notice. Keep in sync with OFL.txt.
