@@ -60,6 +60,10 @@
     <string>Z_.glif</string>
     <key>Zdotaccent</key>
     <string>Z_dotaccent.glif</string>
+    <key>arrowdown</key>
+    <string>arrowdown.glif</string>
+    <key>arrowup</key>
+    <string>arrowup.glif</string>
     <key>caronslovakcomb</key>
     <string>caronslovakcomb.glif</string>
     <key>colon_equal.code</key>
@@ -70,6 +74,8 @@
     <string>dotsidecomb.glif</string>
     <key>equal</key>
     <string>equal.glif</string>
+    <key>equal_greater.code</key>
+    <string>equal_greater.code.glif</string>
     <key>greater_equal.code</key>
     <string>greater_equal.code.glif</string>
     <key>greater_greater_hyphen.code</key>
@@ -260,6 +266,24 @@
     <string>uni20B_9.glif</string>
     <key>uni20BF</key>
     <string>uni20B_F_.glif</string>
+    <key>uni2190</key>
+    <string>uni2190.glif</string>
+    <key>uni2192</key>
+    <string>uni2192.glif</string>
+    <key>uni2192.case</key>
+    <string>uni2192.case.glif</string>
+    <key>uni2194</key>
+    <string>uni2194.glif</string>
+    <key>uni2195</key>
+    <string>uni2195.glif</string>
+    <key>uni2196</key>
+    <string>uni2196.glif</string>
+    <key>uni2197</key>
+    <string>uni2197.glif</string>
+    <key>uni2198</key>
+    <string>uni2198.glif</string>
+    <key>uni2199</key>
+    <string>uni2199.glif</string>
     <key>v.italic</key>
     <string>v.italic.glif</string>
     <key>w.italic</key>
