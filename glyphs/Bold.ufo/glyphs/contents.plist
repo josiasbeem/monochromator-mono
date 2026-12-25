@@ -66,8 +66,6 @@
     <string>arrowup.glif</string>
     <key>colon_equal.code</key>
     <string>colon_equal.code.glif</string>
-    <key>equal</key>
-    <string>equal.glif</string>
     <key>equal_greater.code</key>
     <string>equal_greater.code.glif</string>
     <key>greater_equal.code</key>
@@ -106,8 +104,6 @@
     <string>parenright.case.glif</string>
     <key>percent</key>
     <string>percent.glif</string>
-    <key>period</key>
-    <string>period.glif</string>
     <key>perthousand</key>
     <string>perthousand.glif</string>
     <key>uni013B</key>

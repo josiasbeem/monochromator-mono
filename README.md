@@ -53,7 +53,7 @@ Monochromator Mono is a fork of [Recursive](https://github.com/arrowtype/recursi
 - Code ligatures and the simpler `@` (stylistic set `ss12`) are on by default.
 - `<=` and `>=` are a full-size `<` or `>` above a flat bar, and `≤` and `≥` match them.
 - Round brackets `(` and `)` have a straight stem and flat ends.
-- There's a new `:=` ligature, with the colon dots level with the bars of `=`.
+- There's a new `:=` ligature, with as much space between the dots as between the bars of `=`.
 - The `x` in hex numbers like `0xFF` and sizes like `1920x1080` turns into `×`, while names like `mat2x3` keep their `x`.
 - All arrows, from `->` and `=>` to `→`, have straight bars and matching heads.
 
