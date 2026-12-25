@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="iogonek.italic" format="2">
+  <advance width="600"/>
+  <outline>
+    <component base="dotlessi.italic"/>
+    <component base="uni0328" xOffset="479" yOffset="-7"/>
+    <component base="uni0307" xOffset="348"/>
+  </outline>
+</glyph>

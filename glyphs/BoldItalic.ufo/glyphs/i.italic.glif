@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="i.italic" format="2">
+  <advance width="600"/>
+  <anchor x="300" y="-1" name="uni0323"/>
+  <anchor x="300" y="-1" name="uni0325"/>
+  <outline>
+    <component base="dotlessi.italic"/>
+    <component base="uni0307" xOffset="308"/>
+  </outline>
+</glyph>

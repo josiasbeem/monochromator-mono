@@ -60,8 +60,14 @@
     <string>Z_.glif</string>
     <key>Zdotaccent</key>
     <string>Z_dotaccent.glif</string>
+    <key>caronslovakcomb</key>
+    <string>caronslovakcomb.glif</string>
     <key>colon_equal.code</key>
     <string>colon_equal.code.glif</string>
+    <key>dotlessi.italic</key>
+    <string>dotlessi.italic.glif</string>
+    <key>dotsidecomb</key>
+    <string>dotsidecomb.glif</string>
     <key>equal</key>
     <string>equal.glif</string>
     <key>greater_equal.code</key>
@@ -78,12 +84,42 @@
     <string>hyphen_less.code.glif</string>
     <key>hyphen_less_less.code</key>
     <string>hyphen_less_less.code.glif</string>
+    <key>i.italic</key>
+    <string>i.italic.glif</string>
+    <key>iacute.italic</key>
+    <string>iacute.italic.glif</string>
+    <key>ibreve.italic</key>
+    <string>ibreve.italic.glif</string>
+    <key>icircumflex.italic</key>
+    <string>icircumflex.italic.glif</string>
+    <key>idieresis.italic</key>
+    <string>idieresis.italic.glif</string>
+    <key>igrave.italic</key>
+    <string>igrave.italic.glif</string>
+    <key>imacron.italic</key>
+    <string>imacron.italic.glif</string>
+    <key>iogonek.italic</key>
+    <string>iogonek.italic.glif</string>
+    <key>itilde.italic</key>
+    <string>itilde.italic.glif</string>
+    <key>l.italic</key>
+    <string>l.italic.glif</string>
+    <key>l.mono</key>
+    <string>l.mono.glif</string>
+    <key>lacute.italic</key>
+    <string>lacute.italic.glif</string>
+    <key>lcaron.italic</key>
+    <string>lcaron.italic.glif</string>
+    <key>ldot.italic</key>
+    <string>ldot.italic.glif</string>
     <key>less_equal.code</key>
     <string>less_equal.code.glif</string>
     <key>less_exclam_hyphen_hyphen.code</key>
     <string>less_exclam_hyphen_hyphen.code.glif</string>
     <key>less_hyphen.code</key>
     <string>less_hyphen.code.glif</string>
+    <key>lslash.italic</key>
+    <string>lslash.italic.glif</string>
     <key>multiply</key>
     <string>multiply.glif</string>
     <key>parenleft</key>
@@ -96,10 +132,18 @@
     <string>parenright.case.glif</string>
     <key>period</key>
     <string>period.glif</string>
+    <key>r.italic</key>
+    <string>r.italic.glif</string>
+    <key>rcaron.italic</key>
+    <string>rcaron.italic.glif</string>
     <key>uni013B</key>
     <string>uni013B_.glif</string>
     <key>uni013B.sans</key>
     <string>uni013B_.sans.glif</string>
+    <key>uni013C.italic</key>
+    <string>uni013C_.italic.glif</string>
+    <key>uni0157.italic</key>
+    <string>uni0157.italic.glif</string>
     <key>uni01C4</key>
     <string>uni01C_4.glif</string>
     <key>uni01C5</key>
@@ -114,18 +158,52 @@
     <string>uni01F_2.glif</string>
     <key>uni0204</key>
     <string>uni0204.glif</string>
+    <key>uni0209.italic</key>
+    <string>uni0209.italic.glif</string>
+    <key>uni020B.italic</key>
+    <string>uni020B_.italic.glif</string>
     <key>uni0210</key>
     <string>uni0210.glif</string>
+    <key>uni0211.italic</key>
+    <string>uni0211.italic.glif</string>
     <key>uni0214</key>
     <string>uni0214.glif</string>
+    <key>uni0300</key>
+    <string>uni0300.glif</string>
+    <key>uni0301</key>
+    <string>uni0301.glif</string>
     <key>uni0301.case</key>
     <string>uni0301.case.glif</string>
+    <key>uni0302</key>
+    <string>uni0302.glif</string>
     <key>uni0302.case</key>
     <string>uni0302.case.glif</string>
+    <key>uni0303</key>
+    <string>uni0303.glif</string>
+    <key>uni0304</key>
+    <string>uni0304.glif</string>
+    <key>uni0306</key>
+    <string>uni0306.glif</string>
+    <key>uni0307</key>
+    <string>uni0307.glif</string>
+    <key>uni0308</key>
+    <string>uni0308.glif</string>
+    <key>uni0309</key>
+    <string>uni0309.glif</string>
+    <key>uni0311</key>
+    <string>uni0311.glif</string>
     <key>uni0315</key>
     <string>uni0315.glif</string>
+    <key>uni0323</key>
+    <string>uni0323.glif</string>
+    <key>uni0326</key>
+    <string>uni0326.glif</string>
     <key>uni0326.case</key>
     <string>uni0326.case.glif</string>
+    <key>uni0328</key>
+    <string>uni0328.glif</string>
+    <key>uni0337</key>
+    <string>uni0337.glif</string>
     <key>uni0337.case</key>
     <string>uni0337.case.glif</string>
     <key>uni0E3F</key>
@@ -134,24 +212,42 @@
     <string>uni1E_0C_.glif</string>
     <key>uni1E0E</key>
     <string>uni1E_0E_.glif</string>
+    <key>uni1E2F.italic</key>
+    <string>uni1E_2F_.italic.glif</string>
     <key>uni1E36</key>
     <string>uni1E_36.glif</string>
     <key>uni1E36.sans</key>
     <string>uni1E_36.sans.glif</string>
+    <key>uni1E37</key>
+    <string>uni1E_37.glif</string>
+    <key>uni1E37.italic</key>
+    <string>uni1E_37.italic.glif</string>
     <key>uni1E3A</key>
     <string>uni1E_3A_.glif</string>
     <key>uni1E3A.sans</key>
     <string>uni1E_3A_.sans.glif</string>
+    <key>uni1E3B</key>
+    <string>uni1E_3B_.glif</string>
+    <key>uni1E3B.italic</key>
+    <string>uni1E_3B_.italic.glif</string>
     <key>uni1E5A</key>
     <string>uni1E_5A_.glif</string>
+    <key>uni1E5B.italic</key>
+    <string>uni1E_5B_.italic.glif</string>
     <key>uni1E5E</key>
     <string>uni1E_5E_.glif</string>
+    <key>uni1E5F.italic</key>
+    <string>uni1E_5F_.italic.glif</string>
     <key>uni1E92</key>
     <string>uni1E_92.glif</string>
     <key>uni1E9E</key>
     <string>uni1E_9E_.glif</string>
     <key>uni1EC6</key>
     <string>uni1E_C_6.glif</string>
+    <key>uni1EC9.italic</key>
+    <string>uni1E_C_9.italic.glif</string>
+    <key>uni1ECB.italic</key>
+    <string>uni1E_C_B_.italic.glif</string>
     <key>uni1EF0</key>
     <string>uni1E_F_0.glif</string>
     <key>uni20AD</key>
@@ -160,6 +256,18 @@
     <string>uni20B_9.glif</string>
     <key>uni20BF</key>
     <string>uni20B_F_.glif</string>
+    <key>v.italic</key>
+    <string>v.italic.glif</string>
+    <key>w.italic</key>
+    <string>w.italic.glif</string>
+    <key>wacute.italic</key>
+    <string>wacute.italic.glif</string>
+    <key>wcircumflex.italic</key>
+    <string>wcircumflex.italic.glif</string>
+    <key>wdieresis.italic</key>
+    <string>wdieresis.italic.glif</string>
+    <key>wgrave.italic</key>
+    <string>wgrave.italic.glif</string>
     <key>x.multiply</key>
     <string>x.multiply.glif</string>
   </dict>

@@ -49,6 +49,7 @@ Monochromator Mono is a fork of [Recursive](https://github.com/arrowtype/recursi
 
 - Bold is heavier.
 - Capitals are plainer: no spurs on `B D E F P R U`, no hooks on `L Z`, and no bends in the legs and tails of `K R Q`. Only the hook of `J` is longer.
+- In the italics, `i` and `l` have a full foot, and `r`, `v` and `w` are plainer.
 - Code ligatures and the simpler `@` (stylistic set `ss12`) are on by default.
 - `<=` and `>=` have a flat bar on the baseline and are as tall as `<` and `>`.
 - Round brackets `(` and `)` have a straight stem and flat ends.

@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Remove the spurs from `B`, `D`, `E`, `F`, `P`, `R` and `U`, and the hooks from `L` and `Z`.
 - Straighten the legs of `K` and `R` and the tail of `Q`.
 - Give `J` a longer and rounder hook.
+- Give `i` and `l` a full foot in Italic and Bold Italic, and draw `r`, `v` and `w` plainer.
 
 ## [1.005] - 2026-10-18
 
