@@ -43,6 +43,13 @@ Without overlays, use the flake's `packages.default` output instead.
 
 </details>
 
+Code ligatures are off by default in VS Code. Turn them on in your `settings.json`:
+
+```json
+"editor.fontFamily": "Monochromator Mono",
+"editor.fontLigatures": true
+```
+
 ## What's different
 
 Monochromator Mono is a fork of [Recursive](https://github.com/arrowtype/recursive) with a few changes:
