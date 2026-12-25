@@ -56,6 +56,7 @@ Monochromator Mono is a fork of [Recursive](https://github.com/arrowtype/recursi
 - There's a new `:=` ligature, with as much space between the dots as between the bars of `=`.
 - The `x` in hex numbers like `0xFF` and sizes like `1920x1080` turns into `×`, while names like `mat2x3` keep their `x`.
 - All arrows, from `->` and `=>` to `→`, have straight bars and matching heads.
+- In editors like VS Code, underlines sit closer to the text.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 

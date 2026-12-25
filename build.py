@@ -103,6 +103,22 @@ def set_names(font, style, build):
         font["name"].setName(value, name_id, 1, 0, 0)  # Macintosh, English
 
 
+def raise_underline(font):
+    """Move the line under underlined text up to just below the _.
+
+    VS Code puts this line at the typo descender. For the line height to stay the same,
+    the typo metrics must not set it anymore, so USE_TYPO_METRICS goes off. Then hhea
+    sets it, and on Windows usWin, which gets the values of hhea. The price is that old
+    Windows programs may cut off the highest accents, as in Ů and Ấ."""
+    os2, hhea = font["OS/2"], font["hhea"]
+    height = hhea.ascent - hhea.descent
+    # Any higher, and the line hides the _ in underlined names like string_view.
+    os2.sTypoDescender = -round(0.15 * height)
+    os2.sTypoAscender = height + os2.sTypoDescender
+    os2.fsSelection &= ~(1 << 7)  # USE_TYPO_METRICS
+    os2.usWinAscent, os2.usWinDescent = hhea.ascent, -hhea.descent
+
+
 def enable_code_ligatures(font):
     """Move Recursive's code ligatures to a feature that is on by default."""
     for feature in font["GSUB"].table.FeatureList.FeatureRecord:
@@ -261,6 +277,7 @@ def main():
         font = instancer.instantiateVariableFont(recursive, axes)
         set_names(font, style, build)
         instancer.setRibbiBits(font)  # bold and italic, by the name of the style
+        raise_underline(font)
 
         enable_code_ligatures(font)
         use_simpler_at(font)

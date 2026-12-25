@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Draw `<=` and `>=` as a full-size `<` or `>` above a flat bar, and `≤` and `≥` to match.
 - Give all arrows, from `->` and `=>` to `→`, straight bars and matching, steeper heads.
 - Move the dots of `:=` further apart, and in Regular and Italic also further away from the bars.
+- Move underlines closer to the text in editors like VS Code.
 
 ### Fixed
 
